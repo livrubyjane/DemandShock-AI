@@ -346,8 +346,10 @@ export function ExplainabilityPage({
                           color: '#f8fafc',
                           fontSize: '12px',
                         }}
+                        labelStyle={{ color: '#f8fafc' }}
+                        itemStyle={{ color: '#f8fafc' }}
                       />
-                      <Bar dataKey="offset" stackId="wf" fill="transparent" isAnimationActive={false} />
+                      <Bar dataKey="offset" stackId="wf" fill="transparent" isAnimationActive={false} tooltipType="none" />
                       <Bar dataKey="magnitude" stackId="wf" radius={[3, 3, 3, 3]}>
                         {waterfallRows.map((entry) => (
                           <Cell
@@ -412,6 +414,8 @@ export function ExplainabilityPage({
                           color: '#f8fafc',
                           fontSize: '12px',
                         }}
+                        labelStyle={{ color: '#f8fafc' }}
+                        itemStyle={{ color: '#f8fafc' }}
                       />
                       <Bar
                         dataKey="mean_abs_shap"
