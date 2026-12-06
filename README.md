@@ -25,20 +25,28 @@ The dataset is **simulated**: 500 products across 5 domains, 10 Indian cities, 7
 
 ## Quick start
 
-Needs Python 3.12+ and Node.js. The raw data must be in `data/raw/` (`sales_daily.parquet`, `products.csv`, `cities.csv`, `events.csv`, `simulation_config.json`).
+Needs Python 3.12+ and Node.js. Run the commands from the project folder, with the virtual environment active (the prompt shows `(.venv)`). Copy each command without any `#` comment after it. On a Mac, XGBoost also needs OpenMP: run `brew install libomp` once before training. The raw data must be in `data/raw/` (`sales_daily.parquet`, `products.csv`, `cities.csv`, `events.csv`, `simulation_config.json`).
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
 
-python -m ml.build_dataset     # features, about 10 seconds
-python -m ml.train             # baselines + Poisson GLM + XGBoost
-python -m ml.train_shock       # shock baseline and thresholds
-python -m ml.explain           # global SHAP importance
+Build the features and train the models (about 6 minutes in total). Use `python3 -m`, not `pip -m`:
 
-python -m pytest tests -q      # 25 tests
-uvicorn backend.main:app --port 8000
+```bash
+python3 -m ml.build_dataset
+python3 -m ml.train
+python3 -m ml.train_shock
+python3 -m ml.explain
+```
+
+Run the tests, then start the API:
+
+```bash
+python3 -m pytest tests -q
+python3 -m uvicorn backend.main:app --port 8000
 ```
 
 The API docs open at http://localhost:8000/docs. In a second terminal:
@@ -47,10 +55,10 @@ The API docs open at http://localhost:8000/docs. In a second terminal:
 cd frontend
 npm install --legacy-peer-deps
 npm install react-is@19 --no-save --legacy-peer-deps
-npm run dev                    # http://localhost:3000
+npm run dev
 ```
 
-Click **FastAPI Live** in the top bar. The default, **Demo Data**, shows made-up example values and does not use the model. The extra install flags are needed because of a version conflict in the AI Studio `package.json`.
+Then open http://localhost:3000. The dashboard starts in **FastAPI Live** mode and needs the backend running. **Demo Data** (top bar) shows made-up example values without the model and can be used if the backend is off. The extra install flags are needed because of a version conflict in the AI Studio `package.json`.
 
 ## What is implemented
 
@@ -105,7 +113,7 @@ Detection is weak at row level, and the docs say so. Many normal days already sw
 ## Testing
 
 ```bash
-python -m pytest tests -q
+python3 -m pytest tests -q
 ```
 
 | Area | Tests |
