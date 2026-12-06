@@ -35,7 +35,7 @@ export function getApiBaseUrl(): string {
 }
 
 class DemandShockApiService {
-  private mode: ApiDataMode = 'demo';
+  private mode: ApiDataMode = 'live';
 
   getMode(): ApiDataMode {
     return this.mode;

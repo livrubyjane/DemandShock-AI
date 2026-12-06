@@ -18,7 +18,7 @@ import type { PageId, SelectedPredictionContext } from './types/navigation';
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>('overview');
-  const [dataMode, setDataMode] = useState<ApiDataMode>('demo');
+  const [dataMode, setDataMode] = useState<ApiDataMode>('live');
   const [isDark, setIsDark] = useState<boolean>(false);
 
   const [selectedContext, setSelectedContext] =
