@@ -218,7 +218,7 @@ export function WhatIfSimulationPage({
             Model-based scenario; not a causal estimate.
           </p>
           <p className="mt-0.5 leading-relaxed">
-            Adjusting input features reflects learned statistical associations in the forecasting model—not real-world causal lift. Results come from a model trained on simulated data; they do not show that a discount would cause this change. Features that cannot be edited meaningfully are listed as disabled below.
+            Shows what the model predicts if the inputs change. It does not prove a discount would cause that change.
           </p>
         </div>
       </div>
