@@ -1,0 +1,15 @@
+# Data and artifacts (generated reproducibly; do not commit)
+data/
+models/
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Node
+frontend/node_modules/
+frontend/dist/
+# Secrets
+.env
+.env.local
+.DS_Store
