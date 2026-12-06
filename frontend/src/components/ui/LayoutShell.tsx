@@ -86,10 +86,7 @@ export function LayoutShell({
 
       <div className="border-t border-slate-200 p-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
         <p className="font-medium text-slate-700 dark:text-slate-300">
-          Simulated Indian Retail Data
-        </p>
-        <p className="mt-1 leading-relaxed">
-          Units: item units / day. SHAP explains model output, not causality.
+          Indian Retail Data
         </p>
       </div>
     </div>
