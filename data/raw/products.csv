@@ -1,0 +1,501 @@
+product_id,product_name,brand,domain,category,subcategory,unit,base_price,launch_date
+1,Amul Gold Full Cream Milk 1 L,Amul,Grocery & FMCG,Dairy & Eggs,Milk,1 L,72.0,2023-03-25
+2,Amul Taaza Toned Milk 1 L,Amul,Grocery & FMCG,Dairy & Eggs,Milk,1 L,56.0,2020-06-22
+3,Mother Dairy Full Cream Milk 1 L,Mother Dairy,Grocery & FMCG,Dairy & Eggs,Milk,1 L,68.0,2022-06-21
+4,Mother Dairy Toned Milk 500 ml,Mother Dairy,Grocery & FMCG,Dairy & Eggs,Milk,500 ml,29.0,2021-03-24
+5,Nandini Toned Milk 1 L,Nandini,Grocery & FMCG,Dairy & Eggs,Milk,1 L,46.0,2019-12-23
+6,Nandini Homogenised Cow Milk 500 ml,Nandini,Grocery & FMCG,Dairy & Eggs,Milk,500 ml,26.0,2020-12-26
+7,Amul Butter 500 g,Amul,Grocery & FMCG,Dairy & Eggs,Butter & Ghee,500 g,285.0,2020-04-10
+8,Amul Pure Ghee 1 L,Amul,Grocery & FMCG,Dairy & Eggs,Butter & Ghee,1 L,640.0,2019-08-29
+9,Mother Dairy Cow Ghee 1 L,Mother Dairy,Grocery & FMCG,Dairy & Eggs,Butter & Ghee,1 L,650.0,2023-04-30
+10,Nandini Pure Ghee 1 L,Nandini,Grocery & FMCG,Dairy & Eggs,Butter & Ghee,1 L,610.0,2021-07-11
+11,Patanjali Cow's Ghee 1 L,Patanjali,Grocery & FMCG,Dairy & Eggs,Butter & Ghee,1 L,640.0,2020-05-23
+12,Gowardhan Pure Ghee 1 L,Gowardhan,Grocery & FMCG,Dairy & Eggs,Butter & Ghee,1 L,660.0,2023-06-14
+13,Amul Fresh Paneer 200 g,Amul,Grocery & FMCG,Dairy & Eggs,Paneer,200 g,90.0,2021-06-21
+14,Mother Dairy Fresh Paneer 200 g,Mother Dairy,Grocery & FMCG,Dairy & Eggs,Paneer,200 g,92.0,2022-09-08
+15,Milky Mist Paneer 200 g,Milky Mist,Grocery & FMCG,Dairy & Eggs,Paneer,200 g,95.0,2019-03-05
+16,Amul Masti Dahi 400 g,Amul,Grocery & FMCG,Dairy & Eggs,Curd & Yogurt,400 g,35.0,2025-03-28
+17,Mother Dairy Classic Dahi 400 g,Mother Dairy,Grocery & FMCG,Dairy & Eggs,Curd & Yogurt,400 g,38.0,2020-04-04
+18,Nandini Curd 500 g,Nandini,Grocery & FMCG,Dairy & Eggs,Curd & Yogurt,500 g,30.0,2021-01-12
+19,Epigamia Greek Yogurt Natural 90 g,Epigamia,Grocery & FMCG,Dairy & Eggs,Curd & Yogurt,90 g,50.0,2021-11-21
+20,Mother Dairy Mishti Doi 400 g,Mother Dairy,Grocery & FMCG,Dairy & Eggs,Curd & Yogurt,400 g,80.0,2019-08-30
+21,Amul Processed Cheese Block 500 g,Amul,Grocery & FMCG,Dairy & Eggs,Cheese,500 g,285.0,2020-04-06
+22,Amul Cheese Slices 200 g,Amul,Grocery & FMCG,Dairy & Eggs,Cheese,200 g,135.0,2022-08-03
+23,Britannia Cheese Slices 200 g,Britannia,Grocery & FMCG,Dairy & Eggs,Cheese,200 g,130.0,2019-03-10
+24,Aashirvaad Select Sharbati Atta 5 kg,Aashirvaad,Grocery & FMCG,Staples,Atta,5 kg,330.0,2021-02-07
+25,Aashirvaad Superior MP Atta 10 kg,Aashirvaad,Grocery & FMCG,Staples,Atta,10 kg,480.0,2019-05-12
+26,Pillsbury Chakki Fresh Atta 5 kg,Pillsbury,Grocery & FMCG,Staples,Atta,5 kg,255.0,2020-09-29
+27,Fortune Chakki Fresh Atta 5 kg,Fortune,Grocery & FMCG,Staples,Atta,5 kg,250.0,2023-11-16
+28,Annapurna Atta 5 kg,Annapurna,Grocery & FMCG,Staples,Atta,5 kg,235.0,2021-05-20
+29,Nature Fresh Sampoorna Atta 5 kg,Nature Fresh,Grocery & FMCG,Staples,Atta,5 kg,260.0,2022-03-26
+30,India Gate Basmati Rice Classic 5 kg,India Gate,Grocery & FMCG,Staples,Rice,5 kg,780.0,2020-03-19
+31,Daawat Rozana Super Basmati Rice 5 kg,Daawat,Grocery & FMCG,Staples,Rice,5 kg,640.0,2021-01-24
+32,Kohinoor Super Value Basmati Rice 5 kg,Kohinoor,Grocery & FMCG,Staples,Rice,5 kg,610.0,2019-09-08
+33,Fortune Everyday Basmati Rice 5 kg,Fortune,Grocery & FMCG,Staples,Rice,5 kg,560.0,2020-11-10
+34,24 Mantra Organic Sona Masoori Rice 5 kg,24 Mantra,Grocery & FMCG,Staples,Rice,5 kg,450.0,2019-02-20
+35,Lal Qilla Basmati Rice 5 kg,Lal Qilla,Grocery & FMCG,Staples,Rice,5 kg,700.0,2020-02-23
+36,Tata Sampann Toor Dal 1 kg,Tata Sampann,Grocery & FMCG,Staples,Dal & Pulses,1 kg,190.0,2024-04-18
+37,Tata Sampann Moong Dal 1 kg,Tata Sampann,Grocery & FMCG,Staples,Dal & Pulses,1 kg,150.0,2019-08-20
+38,Tata Sampann Chana Dal 1 kg,Tata Sampann,Grocery & FMCG,Staples,Dal & Pulses,1 kg,130.0,2023-08-15
+39,Tata Sampann Masoor Dal 1 kg,Tata Sampann,Grocery & FMCG,Staples,Dal & Pulses,1 kg,110.0,2023-01-02
+40,Tata Sampann Kabuli Chana 1 kg,Tata Sampann,Grocery & FMCG,Staples,Dal & Pulses,1 kg,160.0,2021-02-10
+41,24 Mantra Organic Toor Dal 1 kg,24 Mantra,Grocery & FMCG,Staples,Dal & Pulses,1 kg,210.0,2025-05-06
+42,Fortune Sunlite Refined Sunflower Oil 1 L,Fortune,Grocery & FMCG,Staples,Edible Oil,1 L,150.0,2022-08-12
+43,Fortune Kachi Ghani Mustard Oil 1 L,Fortune,Grocery & FMCG,Staples,Edible Oil,1 L,165.0,2021-05-12
+44,Dhara Kachi Ghani Mustard Oil 1 L,Dhara,Grocery & FMCG,Staples,Edible Oil,1 L,170.0,2022-05-19
+45,Dhara Refined Sunflower Oil 1 L,Dhara,Grocery & FMCG,Staples,Edible Oil,1 L,140.0,2022-07-26
+46,Saffola Gold Refined Oil 1 L,Saffola,Grocery & FMCG,Staples,Edible Oil,1 L,185.0,2021-05-01
+47,Gemini Refined Sunflower Oil 1 L,Gemini,Grocery & FMCG,Staples,Edible Oil,1 L,145.0,2023-07-17
+48,Parachute Pure Coconut Oil 1 L,Parachute,Grocery & FMCG,Staples,Edible Oil,1 L,330.0,2023-07-07
+49,KLF Coconad Coconut Oil 1 L,KLF Coconad,Grocery & FMCG,Staples,Edible Oil,1 L,310.0,2023-06-23
+50,Patanjali Kachi Ghani Mustard Oil 1 L,Patanjali,Grocery & FMCG,Staples,Edible Oil,1 L,160.0,2021-05-27
+51,Tata Salt 1 kg,Tata,Grocery & FMCG,Staples,"Salt, Sugar & Jaggery",1 kg,28.0,2020-02-05
+52,Tata Salt Lite 1 kg,Tata,Grocery & FMCG,Staples,"Salt, Sugar & Jaggery",1 kg,48.0,2023-03-29
+53,Aashirvaad Iodised Salt 1 kg,Aashirvaad,Grocery & FMCG,Staples,"Salt, Sugar & Jaggery",1 kg,26.0,2021-05-17
+54,Madhur Pure Sugar 1 kg,Madhur,Grocery & FMCG,Staples,"Salt, Sugar & Jaggery",1 kg,52.0,2022-02-10
+55,Uttam Sugar 1 kg,Uttam,Grocery & FMCG,Staples,"Salt, Sugar & Jaggery",1 kg,50.0,2021-04-12
+56,24 Mantra Organic Jaggery Powder 500 g,24 Mantra,Grocery & FMCG,Staples,"Salt, Sugar & Jaggery",500 g,90.0,2021-05-19
+57,MDH Chana Masala 100 g,MDH,Grocery & FMCG,Staples,Spices & Masalas,100 g,88.0,2023-03-11
+58,MDH Garam Masala 100 g,MDH,Grocery & FMCG,Staples,Spices & Masalas,100 g,95.0,2019-09-14
+59,MDH Kitchen King Masala 100 g,MDH,Grocery & FMCG,Staples,Spices & Masalas,100 g,92.0,2022-08-09
+60,Everest Garam Masala 100 g,Everest,Grocery & FMCG,Staples,Spices & Masalas,100 g,90.0,2022-10-04
+61,Everest Turmeric Powder 200 g,Everest,Grocery & FMCG,Staples,Spices & Masalas,200 g,70.0,2020-09-05
+62,Everest Kashmirilal Chilli Powder 100 g,Everest,Grocery & FMCG,Staples,Spices & Masalas,100 g,75.0,2021-07-04
+63,Badshah Pav Bhaji Masala 100 g,Badshah,Grocery & FMCG,Staples,Spices & Masalas,100 g,85.0,2019-03-20
+64,Aachi Sambar Powder 200 g,Aachi,Grocery & FMCG,Staples,Spices & Masalas,200 g,75.0,2019-02-22
+65,Eastern Sambar Powder 200 g,Eastern,Grocery & FMCG,Staples,Spices & Masalas,200 g,80.0,2023-06-23
+66,Eastern Chicken Masala 100 g,Eastern,Grocery & FMCG,Staples,Spices & Masalas,100 g,70.0,2019-09-07
+67,Tata Sampann Turmeric Powder 200 g,Tata Sampann,Grocery & FMCG,Staples,Spices & Masalas,200 g,65.0,2019-07-08
+68,Parle Parle-G Glucose Biscuits 800 g,Parle,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,800 g,80.0,2019-04-09
+69,Parle Hide & Seek Chocolate Chip Cookies 100 g,Parle,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,100 g,35.0,2020-12-01
+70,Parle Monaco Classic Crackers 200 g,Parle,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,200 g,40.0,2022-11-19
+71,Parle Krackjack Biscuits 200 g,Parle,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,200 g,40.0,2023-09-04
+72,Britannia Good Day Butter Cookies 200 g,Britannia,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,200 g,45.0,2021-03-31
+73,Britannia Marie Gold Biscuits 250 g,Britannia,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,250 g,40.0,2019-11-20
+74,Britannia Bourbon Cream Biscuits 150 g,Britannia,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,150 g,40.0,2021-05-25
+75,Britannia 50-50 Maska Chaska 100 g,Britannia,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,100 g,20.0,2022-05-06
+76,Britannia NutriChoice Digestive Biscuits 250 g,Britannia,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,250 g,85.0,2025-08-03
+77,Sunfeast Dark Fantasy Choco Fills 300 g,Sunfeast,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,300 g,150.0,2023-04-17
+78,Sunfeast Marie Light Biscuits 250 g,Sunfeast,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,250 g,40.0,2022-10-01
+79,Oreo Original Creme Biscuits 120 g,Oreo,Grocery & FMCG,Snacks & Packaged Foods,Biscuits,120 g,35.0,2019-02-02
+80,Maggi 2-Minute Masala Noodles 280 g,Maggi,Grocery & FMCG,Snacks & Packaged Foods,Noodles & Pasta,280 g,62.0,2020-09-12
+81,Maggi Atta Noodles 290 g,Maggi,Grocery & FMCG,Snacks & Packaged Foods,Noodles & Pasta,290 g,62.0,2021-01-25
+82,Maggi Cuppa Noodles Masala 70 g,Maggi,Grocery & FMCG,Snacks & Packaged Foods,Noodles & Pasta,70 g,45.0,2022-01-28
+83,Sunfeast Yippee Magic Masala Noodles 240 g,Sunfeast Yippee,Grocery & FMCG,Snacks & Packaged Foods,Noodles & Pasta,240 g,50.0,2019-04-13
+84,Top Ramen Curry Noodles 280 g,Top Ramen,Grocery & FMCG,Snacks & Packaged Foods,Noodles & Pasta,280 g,56.0,2022-02-06
+85,Ching's Secret Hakka Noodles 150 g,Ching's Secret,Grocery & FMCG,Snacks & Packaged Foods,Noodles & Pasta,150 g,40.0,2020-01-28
+86,Del Monte Penne Pasta 500 g,Del Monte,Grocery & FMCG,Snacks & Packaged Foods,Noodles & Pasta,500 g,110.0,2022-11-05
+87,MTR Rava Idli Mix 500 g,MTR,Grocery & FMCG,Snacks & Packaged Foods,Ready to Cook,500 g,110.0,2023-04-13
+88,MTR Gulab Jamun Mix 200 g,MTR,Grocery & FMCG,Snacks & Packaged Foods,Ready to Cook,200 g,85.0,2021-09-12
+89,MTR Dosa Mix 500 g,MTR,Grocery & FMCG,Snacks & Packaged Foods,Ready to Cook,500 g,90.0,2022-08-16
+90,Gits Instant Dhokla Mix 200 g,Gits,Grocery & FMCG,Snacks & Packaged Foods,Ready to Cook,200 g,95.0,2022-08-11
+91,Kitchens of India Dal Makhani Ready-to-Eat 285 g,Kitchens of India,Grocery & FMCG,Snacks & Packaged Foods,Ready to Cook,285 g,140.0,2021-05-27
+92,Haldiram's Aloo Bhujia 400 g,Haldiram's,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,400 g,130.0,2023-03-13
+93,Haldiram's Moong Dal Namkeen 200 g,Haldiram's,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,200 g,60.0,2023-10-04
+94,Haldiram's Khatta Meetha Namkeen 200 g,Haldiram's,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,200 g,55.0,2025-01-03
+95,Bikaji Bikaneri Bhujia 400 g,Bikaji,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,400 g,125.0,2020-03-15
+96,Bikaji Aloo Bhujia 200 g,Bikaji,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,200 g,70.0,2020-07-12
+97,Balaji Masala Masti Wafers 135 g,Balaji,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,135 g,40.0,2023-11-12
+98,Balaji Ratlami Sev 200 g,Balaji,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,200 g,55.0,2021-04-07
+99,Lay's India's Magic Masala Chips 52 g,Lay's,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,52 g,20.0,2022-04-29
+100,Lay's Classic Salted Chips 52 g,Lay's,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,52 g,20.0,2024-09-05
+101,Kurkure Masala Munch 90 g,Kurkure,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,90 g,20.0,2022-10-17
+102,Bingo Mad Angles Achaari Masti 72 g,Bingo,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,72 g,20.0,2024-04-30
+103,Pringles Original Chips 107 g,Pringles,Grocery & FMCG,Snacks & Packaged Foods,Namkeen & Chips,107 g,110.0,2021-03-27
+104,Haldiram's Soan Papdi 500 g,Haldiram's,Grocery & FMCG,Snacks & Packaged Foods,Indian Sweets,500 g,190.0,2023-06-05
+105,Haldiram's Kaju Katli 250 g,Haldiram's,Grocery & FMCG,Snacks & Packaged Foods,Indian Sweets,250 g,230.0,2023-08-13
+106,Haldiram's Rasgulla Tin 1 kg,Haldiram's,Grocery & FMCG,Snacks & Packaged Foods,Indian Sweets,1 kg,280.0,2021-03-27
+107,Haldiram's Gulab Jamun Tin 1 kg,Haldiram's,Grocery & FMCG,Snacks & Packaged Foods,Indian Sweets,1 kg,270.0,2022-06-24
+108,Bikaji Soan Papdi 500 g,Bikaji,Grocery & FMCG,Snacks & Packaged Foods,Indian Sweets,500 g,200.0,2022-03-25
+109,Happilo Premium California Almonds 500 g,Happilo,Grocery & FMCG,Snacks & Packaged Foods,Dry Fruits,500 g,560.0,2022-01-22
+110,Happilo Premium Whole Cashews 500 g,Happilo,Grocery & FMCG,Snacks & Packaged Foods,Dry Fruits,500 g,560.0,2021-08-03
+111,Happilo Premium Dates 500 g,Happilo,Grocery & FMCG,Snacks & Packaged Foods,Dry Fruits,500 g,230.0,2022-06-03
+112,Nutraj Premium Almonds 500 g,Nutraj,Grocery & FMCG,Snacks & Packaged Foods,Dry Fruits,500 g,520.0,2019-05-27
+113,Nutraj Seedless Raisins 500 g,Nutraj,Grocery & FMCG,Snacks & Packaged Foods,Dry Fruits,500 g,220.0,2019-10-07
+114,Farmley Premium Mixed Dry Fruits 500 g,Farmley,Grocery & FMCG,Snacks & Packaged Foods,Dry Fruits,500 g,520.0,2023-03-07
+115,Cadbury Dairy Milk Silk 150 g,Cadbury,Grocery & FMCG,Snacks & Packaged Foods,Chocolates,150 g,160.0,2022-04-29
+116,Cadbury Dairy Milk 52 g,Cadbury,Grocery & FMCG,Snacks & Packaged Foods,Chocolates,52 g,40.0,2023-11-17
+117,Cadbury Celebrations Assorted Gift Pack 190 g,Cadbury,Grocery & FMCG,Snacks & Packaged Foods,Chocolates,190 g,250.0,2020-04-12
+118,Cadbury 5 Star 40 g,Cadbury,Grocery & FMCG,Snacks & Packaged Foods,Chocolates,40 g,20.0,2025-04-04
+119,Cadbury Bournville Rich Cocoa Dark Chocolate 80 g,Cadbury,Grocery & FMCG,Snacks & Packaged Foods,Chocolates,80 g,90.0,2020-07-22
+120,Nestle KitKat 4 Finger 37 g,Nestle,Grocery & FMCG,Snacks & Packaged Foods,Chocolates,37 g,30.0,2021-05-18
+121,Ferrero Rocher Chocolate Gift Box T16 200 g,Ferrero Rocher,Grocery & FMCG,Snacks & Packaged Foods,Chocolates,200 g,780.0,2023-11-20
+122,Amul Dark Chocolate 150 g,Amul,Grocery & FMCG,Snacks & Packaged Foods,Chocolates,150 g,170.0,2020-05-08
+123,Tata Tea Gold 500 g,Tata Tea,Grocery & FMCG,Beverages,Tea,500 g,290.0,2019-05-08
+124,Tata Tea Premium 500 g,Tata Tea,Grocery & FMCG,Beverages,Tea,500 g,250.0,2024-05-26
+125,Brooke Bond Red Label Tea 500 g,Brooke Bond,Grocery & FMCG,Beverages,Tea,500 g,260.0,2022-06-14
+126,Taj Mahal Tea 500 g,Taj Mahal,Grocery & FMCG,Beverages,Tea,500 g,380.0,2019-09-02
+127,Wagh Bakri Premium Leaf Tea 500 g,Wagh Bakri,Grocery & FMCG,Beverages,Tea,500 g,270.0,2019-07-28
+128,Lipton Green Tea Honey Lemon 25 bags,Lipton,Grocery & FMCG,Beverages,Tea,25 bags,190.0,2022-09-15
+129,Tetley Green Tea Lemon & Honey 25 bags,Tetley,Grocery & FMCG,Beverages,Tea,25 bags,170.0,2020-06-22
+130,Nescafe Classic Instant Coffee 100 g,Nescafe,Grocery & FMCG,Beverages,Coffee,100 g,330.0,2021-06-05
+131,Bru Instant Coffee 100 g,Bru,Grocery & FMCG,Beverages,Coffee,100 g,270.0,2023-11-05
+132,Bru Gold Premium Instant Coffee 100 g,Bru,Grocery & FMCG,Beverages,Coffee,100 g,330.0,2023-04-07
+133,Tata Coffee Grand Instant Coffee 100 g,Tata Coffee,Grocery & FMCG,Beverages,Coffee,100 g,250.0,2020-03-01
+134,Narasu's Coffee Powder 500 g,Narasu's,Grocery & FMCG,Beverages,Coffee,500 g,360.0,2021-08-26
+135,Continental Xtra Instant Coffee 100 g,Continental,Grocery & FMCG,Beverages,Coffee,100 g,200.0,2019-11-18
+136,Bournvita Health Drink 500 g,Bournvita,Grocery & FMCG,Beverages,Health Drinks,500 g,265.0,2019-09-02
+137,Horlicks Classic Malt 500 g,Horlicks,Grocery & FMCG,Beverages,Health Drinks,500 g,275.0,2023-02-14
+138,Boost Health Drink 500 g,Boost,Grocery & FMCG,Beverages,Health Drinks,500 g,260.0,2020-08-13
+139,Glucon-D Instant Energy Orange 450 g,Glucon-D,Grocery & FMCG,Beverages,Health Drinks,450 g,190.0,2021-12-27
+140,Tang Orange Instant Drink Mix 500 g,Tang,Grocery & FMCG,Beverages,Health Drinks,500 g,210.0,2022-05-03
+141,Coca-Cola Soft Drink 750 ml,Coca-Cola,Grocery & FMCG,Beverages,Soft Drinks,750 ml,40.0,2020-03-28
+142,Thums Up Soft Drink 750 ml,Thums Up,Grocery & FMCG,Beverages,Soft Drinks,750 ml,40.0,2020-02-23
+143,Sprite Soft Drink 750 ml,Sprite,Grocery & FMCG,Beverages,Soft Drinks,750 ml,40.0,2022-02-05
+144,Pepsi Soft Drink 750 ml,Pepsi,Grocery & FMCG,Beverages,Soft Drinks,750 ml,40.0,2023-04-08
+145,Mountain Dew Soft Drink 750 ml,Mountain Dew,Grocery & FMCG,Beverages,Soft Drinks,750 ml,40.0,2020-09-16
+146,7UP Soft Drink 750 ml,7UP,Grocery & FMCG,Beverages,Soft Drinks,750 ml,40.0,2021-01-23
+147,Limca Soft Drink 750 ml,Limca,Grocery & FMCG,Beverages,Soft Drinks,750 ml,40.0,2020-04-06
+148,Appy Fizz Sparkling Apple Drink 600 ml,Appy Fizz,Grocery & FMCG,Beverages,Soft Drinks,600 ml,45.0,2019-04-20
+149,Real Fruit Power Mixed Fruit Juice 1 L,Real,Grocery & FMCG,Beverages,Juices,1 L,120.0,2024-06-03
+150,Tropicana Orange Delight Juice 1 L,Tropicana,Grocery & FMCG,Beverages,Juices,1 L,120.0,2022-03-28
+151,B Natural Mixed Fruit Juice 1 L,B Natural,Grocery & FMCG,Beverages,Juices,1 L,105.0,2024-05-03
+152,Paper Boat Aamras 250 ml,Paper Boat,Grocery & FMCG,Beverages,Juices,250 ml,40.0,2019-08-03
+153,Maaza Mango Drink 600 ml,Maaza,Grocery & FMCG,Beverages,Juices,600 ml,40.0,2022-12-15
+154,Slice Mango Drink 600 ml,Slice,Grocery & FMCG,Beverages,Juices,600 ml,40.0,2020-06-27
+155,Bisleri Packaged Drinking Water 1 L,Bisleri,Grocery & FMCG,Beverages,Water,1 L,20.0,2023-07-20
+156,Kinley Packaged Drinking Water 1 L,Kinley,Grocery & FMCG,Beverages,Water,1 L,20.0,2023-10-10
+157,Aquafina Packaged Drinking Water 1 L,Aquafina,Grocery & FMCG,Beverages,Water,1 L,20.0,2021-05-25
+158,Himalayan Natural Mineral Water 1 L,Himalayan,Grocery & FMCG,Beverages,Water,1 L,55.0,2020-03-02
+159,Red Bull Energy Drink 250 ml,Red Bull,Grocery & FMCG,Beverages,Energy Drinks,250 ml,125.0,2019-03-11
+160,Monster Energy Drink 350 ml,Monster,Grocery & FMCG,Beverages,Energy Drinks,350 ml,125.0,2021-03-06
+161,Sting Energy Drink 250 ml,Sting,Grocery & FMCG,Beverages,Energy Drinks,250 ml,20.0,2021-08-23
+162,Gatorade Sports Drink Orange 500 ml,Gatorade,Grocery & FMCG,Beverages,Energy Drinks,500 ml,50.0,2019-06-04
+163,Amul Vanilla Magic Ice Cream Tub 1 L,Amul,Grocery & FMCG,Frozen & Desserts,Ice Cream,1 L,215.0,2021-12-04
+164,Amul Mango Kulfi 1 pc,Amul,Grocery & FMCG,Frozen & Desserts,Ice Cream,1 pc,30.0,2024-08-10
+165,Vadilal Butterscotch Ice Cream Tub 1 L,Vadilal,Grocery & FMCG,Frozen & Desserts,Ice Cream,1 L,240.0,2020-12-01
+166,Havmor Choco Chips Ice Cream Tub 700 ml,Havmor,Grocery & FMCG,Frozen & Desserts,Ice Cream,700 ml,270.0,2021-01-08
+167,Kwality Wall's Cornetto Chocolate Cone 1 pc,Kwality Wall's,Grocery & FMCG,Frozen & Desserts,Ice Cream,1 pc,50.0,2019-11-04
+168,Kwality Wall's Magnum Classic 1 pc,Kwality Wall's,Grocery & FMCG,Frozen & Desserts,Ice Cream,1 pc,100.0,2022-11-14
+169,Good Knight Gold Flash Liquid Refill 45 ml,Good Knight,Grocery & FMCG,Household Care,Mosquito Repellent,45 ml,80.0,2019-11-23
+170,All Out Ultra Liquid Refill 45 ml,All Out,Grocery & FMCG,Household Care,Mosquito Repellent,45 ml,80.0,2022-12-27
+171,Mortein Insta5 Liquid Refill 45 ml,Mortein,Grocery & FMCG,Household Care,Mosquito Repellent,45 ml,79.0,2025-01-18
+172,Odomos Mosquito Repellent Cream 50 g,Odomos,Grocery & FMCG,Household Care,Mosquito Repellent,50 g,60.0,2025-04-30
+173,Surf Excel Matic Front Load Liquid 2 L,Surf Excel,Grocery & FMCG,Household Care,Detergent,2 L,520.0,2021-08-30
+174,Surf Excel Easy Wash Powder 1 kg,Surf Excel,Grocery & FMCG,Household Care,Detergent,1 kg,130.0,2021-03-27
+175,Ariel Matic Front Load Powder 2 kg,Ariel,Grocery & FMCG,Household Care,Detergent,2 kg,560.0,2019-11-27
+176,Tide Plus Double Power Powder 1 kg,Tide,Grocery & FMCG,Household Care,Detergent,1 kg,120.0,2019-01-31
+177,Rin Advanced Detergent Powder 1 kg,Rin,Grocery & FMCG,Household Care,Detergent,1 kg,100.0,2022-07-14
+178,Wheel Active 2-in-1 Powder 1 kg,Wheel,Grocery & FMCG,Household Care,Detergent,1 kg,100.0,2024-09-08
+179,Comfort Fabric Conditioner 860 ml,Comfort,Grocery & FMCG,Household Care,Detergent,860 ml,210.0,2023-11-18
+180,Vim Dishwash Liquid Gel 750 ml,Vim,Grocery & FMCG,Household Care,Cleaners,750 ml,155.0,2019-04-23
+181,Harpic Power Plus Toilet Cleaner 1 L,Harpic,Grocery & FMCG,Household Care,Cleaners,1 L,190.0,2023-11-12
+182,Lizol Disinfectant Floor Cleaner 975 ml,Lizol,Grocery & FMCG,Household Care,Cleaners,975 ml,200.0,2024-06-17
+183,Colin Glass & Household Cleaner 500 ml,Colin,Grocery & FMCG,Household Care,Cleaners,500 ml,100.0,2020-04-02
+184,Dettol Antiseptic Disinfectant Liquid 1 L,Dettol,Grocery & FMCG,Household Care,Cleaners,1 L,300.0,2021-02-03
+185,Scotch-Brite Scrub Pad Pack of 3 1 pack,Scotch-Brite,Grocery & FMCG,Household Care,Cleaners,1 pack,55.0,2021-04-30
+186,Kellogg's Corn Flakes Original 475 g,Kellogg's,Grocery & FMCG,Snacks & Packaged Foods,Breakfast Cereals,475 g,195.0,2019-10-15
+187,Kellogg's Chocos 700 g,Kellogg's,Grocery & FMCG,Snacks & Packaged Foods,Breakfast Cereals,700 g,270.0,2020-03-21
+188,Quaker Oats 1 kg,Quaker,Grocery & FMCG,Snacks & Packaged Foods,Breakfast Cereals,1 kg,190.0,2019-04-02
+189,Saffola Masala Oats 500 g,Saffola,Grocery & FMCG,Snacks & Packaged Foods,Breakfast Cereals,500 g,195.0,2019-09-24
+190,Bagrry's Crunchy Muesli 750 g,Bagrry's,Grocery & FMCG,Snacks & Packaged Foods,Breakfast Cereals,750 g,330.0,2021-03-11
+191,Kissan Fresh Tomato Ketchup 950 g,Kissan,Grocery & FMCG,Snacks & Packaged Foods,Sauces & Spreads,950 g,130.0,2025-07-06
+192,Maggi Hot & Sweet Tomato Chilli Sauce 1 kg,Maggi,Grocery & FMCG,Snacks & Packaged Foods,Sauces & Spreads,1 kg,150.0,2019-03-01
+193,Veeba Eggless Mayonnaise 250 g,Veeba,Grocery & FMCG,Snacks & Packaged Foods,Sauces & Spreads,250 g,100.0,2020-09-11
+194,Kissan Mixed Fruit Jam 500 g,Kissan,Grocery & FMCG,Snacks & Packaged Foods,Sauces & Spreads,500 g,175.0,2019-05-22
+195,Nutella Hazelnut Spread 350 g,Nutella,Grocery & FMCG,Snacks & Packaged Foods,Sauces & Spreads,350 g,399.0,2021-04-29
+196,Pintola All Natural Peanut Butter 350 g,Pintola,Grocery & FMCG,Snacks & Packaged Foods,Sauces & Spreads,350 g,215.0,2023-04-10
+197,Ching's Secret Schezwan Chutney 250 g,Ching's Secret,Grocery & FMCG,Snacks & Packaged Foods,Sauces & Spreads,250 g,115.0,2020-06-23
+198,Mother's Recipe Mango Pickle 500 g,Mother's Recipe,Grocery & FMCG,Snacks & Packaged Foods,Pickles & Papad,500 g,180.0,2022-11-21
+199,Lijjat Urad Papad 200 g,Lijjat,Grocery & FMCG,Snacks & Packaged Foods,Pickles & Papad,200 g,70.0,2021-01-23
+200,Bedekar Lime Pickle 400 g,Bedekar,Grocery & FMCG,Snacks & Packaged Foods,Pickles & Papad,400 g,150.0,2022-05-31
+201,Samsung Galaxy M35 5G 128GB,Samsung,Electronics,Mobiles,Smartphones,each,19999.0,2024-07-17
+202,Samsung Galaxy A15 5G 128GB,Samsung,Electronics,Mobiles,Smartphones,each,16999.0,2023-10-15
+203,Xiaomi Redmi Note 13 5G 128GB,Xiaomi,Electronics,Mobiles,Smartphones,each,17999.0,2020-12-23
+204,Xiaomi Redmi 13C 128GB,Xiaomi,Electronics,Mobiles,Smartphones,each,9499.0,2020-10-11
+205,POCO X6 Neo 5G 128GB,POCO,Electronics,Mobiles,Smartphones,each,15999.0,2022-09-12
+206,Realme Narzo 70x 5G 128GB,Realme,Electronics,Mobiles,Smartphones,each,11999.0,2024-04-24
+207,OnePlus Nord CE4 5G 128GB,OnePlus,Electronics,Mobiles,Smartphones,each,24999.0,2024-04-04
+208,Vivo T3 5G 128GB,Vivo,Electronics,Mobiles,Smartphones,each,19999.0,2023-08-18
+209,Oppo A78 5G 128GB,Oppo,Electronics,Mobiles,Smartphones,each,16999.0,2021-10-13
+210,iQOO Z9 5G 128GB,iQOO,Electronics,Mobiles,Smartphones,each,19999.0,2024-09-25
+211,Motorola Moto G64 5G 128GB,Motorola,Electronics,Mobiles,Smartphones,each,14999.0,2024-05-14
+212,Apple iPhone 15 128GB,Apple,Electronics,Mobiles,Smartphones,each,69900.0,2020-12-31
+213,Apple iPhone 16 128GB,Apple,Electronics,Mobiles,Smartphones,each,79900.0,2024-09-20
+214,Nothing Phone (2a) 128GB,Nothing,Electronics,Mobiles,Smartphones,each,23999.0,2024-03-12
+215,Lava Blaze 5G 128GB,Lava,Electronics,Mobiles,Smartphones,each,10999.0,2024-11-05
+216,Samsung Galaxy S24 5G 256GB,Samsung,Electronics,Mobiles,Smartphones,each,74999.0,2019-07-25
+217,Vivo V30 5G 128GB,Vivo,Electronics,Mobiles,Smartphones,each,33999.0,2022-05-15
+218,boAt Airdopes 141 TWS Earbuds,boAt,Electronics,Audio,Earbuds,each,1299.0,2021-07-03
+219,boAt Airdopes 131 TWS Earbuds,boAt,Electronics,Audio,Earbuds,each,1099.0,2019-12-18
+220,boAt Rockerz 450 Bluetooth Headphones,boAt,Electronics,Audio,Earbuds,each,1499.0,2024-06-12
+221,boAt Rockerz 255 Pro+ Neckband,boAt,Electronics,Audio,Earbuds,each,1199.0,2021-12-22
+222,Noise Buds VS104 TWS Earbuds,Noise,Electronics,Audio,Earbuds,each,999.0,2025-04-21
+223,Noise Buds N1 TWS Earbuds,Noise,Electronics,Audio,Earbuds,each,1299.0,2023-11-04
+224,Realme Buds T300 TWS Earbuds,Realme,Electronics,Audio,Earbuds,each,2299.0,2024-05-01
+225,OnePlus Nord Buds 2r TWS Earbuds,OnePlus,Electronics,Audio,Earbuds,each,1999.0,2024-07-02
+226,JBL Wave Beam TWS Earbuds,JBL,Electronics,Audio,Earbuds,each,3499.0,2019-08-31
+227,JBL Tune 510BT Wireless Headphones,JBL,Electronics,Audio,Earbuds,each,3299.0,2021-06-26
+228,Sony WH-CH520 Wireless Headphones,Sony,Electronics,Audio,Earbuds,each,4990.0,2025-07-04
+229,Sony WF-C510 TWS Earbuds,Sony,Electronics,Audio,Earbuds,each,4990.0,2024-10-15
+230,Samsung Galaxy Buds FE TWS Earbuds,Samsung,Electronics,Audio,Earbuds,each,6999.0,2024-02-20
+231,Boult Z40 TWS Earbuds,Boult,Electronics,Audio,Earbuds,each,1499.0,2025-03-16
+232,boAt Wave Call 2 Smartwatch,boAt,Electronics,Wearables,Smartwatches & Bands,each,1999.0,2021-03-27
+233,Noise ColorFit Pulse 3 Smartwatch,Noise,Electronics,Wearables,Smartwatches & Bands,each,1999.0,2022-04-19
+234,Fire-Boltt Ninja Call Pro Plus Smartwatch,Fire-Boltt,Electronics,Wearables,Smartwatches & Bands,each,1799.0,2022-01-01
+235,Xiaomi Smart Band 8 Active,Xiaomi,Electronics,Wearables,Smartwatches & Bands,each,1999.0,2019-09-07
+236,Samsung Galaxy Fit3 Band,Samsung,Electronics,Wearables,Smartwatches & Bands,each,4999.0,2024-06-10
+237,Apple Watch SE GPS 40mm,Apple,Electronics,Wearables,Smartwatches & Bands,each,29900.0,2023-03-18
+238,Amazfit Bip 5 Smartwatch,Amazfit,Electronics,Wearables,Smartwatches & Bands,each,7999.0,2021-10-16
+239,Fastrack Reflex Vox 2 Smartwatch,Fastrack,Electronics,Wearables,Smartwatches & Bands,each,2995.0,2024-08-05
+240,Realme Watch 3 Smartwatch,Realme,Electronics,Wearables,Smartwatches & Bands,each,3999.0,2025-01-13
+241,boAt Stone 352 Bluetooth Speaker,boAt,Electronics,Audio,Speakers,each,1399.0,2021-05-23
+242,boAt Aavante Bar 1500 Soundbar,boAt,Electronics,Audio,Speakers,each,3999.0,2021-07-13
+243,JBL Go 3 Bluetooth Speaker,JBL,Electronics,Audio,Speakers,each,2999.0,2021-03-28
+244,JBL Flip 6 Bluetooth Speaker,JBL,Electronics,Audio,Speakers,each,9999.0,2022-09-22
+245,Sony SRS-XB100 Bluetooth Speaker,Sony,Electronics,Audio,Speakers,each,4990.0,2021-09-26
+246,Zebronics Juke Bar 9500 Soundbar,Zebronics,Electronics,Audio,Speakers,each,6999.0,2019-04-16
+247,Xiaomi Soundbar 2.0 Speaker,Xiaomi,Electronics,Audio,Speakers,each,3999.0,2024-06-21
+248,Portronics SoundDrum P Bluetooth Speaker,Portronics,Electronics,Audio,Speakers,each,1999.0,2020-02-22
+249,JBL Charge 5 Bluetooth Speaker,JBL,Electronics,Audio,Speakers,each,13999.0,2021-12-15
+250,Samsung 43 inch Crystal 4K Smart TV,Samsung,Electronics,Home Entertainment,Televisions,each,30990.0,2024-04-16
+251,LG 43 inch UHD 4K Smart TV,LG,Electronics,Home Entertainment,Televisions,each,31990.0,2021-04-03
+252,Sony Bravia 43 inch Full HD Smart TV,Sony,Electronics,Home Entertainment,Televisions,each,38990.0,2021-08-13
+253,Xiaomi Smart TV X 43 inch 4K,Xiaomi,Electronics,Home Entertainment,Televisions,each,27999.0,2020-06-14
+254,Redmi Smart TV 32 inch HD,Redmi,Electronics,Home Entertainment,Televisions,each,11999.0,2019-06-04
+255,TCL 43 inch 4K Smart Google TV,TCL,Electronics,Home Entertainment,Televisions,each,24990.0,2020-03-30
+256,OnePlus Y1S 43 inch Full HD TV,OnePlus,Electronics,Home Entertainment,Televisions,each,22999.0,2019-12-11
+257,Vu Premium 43 inch 4K Smart TV,Vu,Electronics,Home Entertainment,Televisions,each,24999.0,2023-05-27
+258,Hisense 43 inch 4K Smart TV,Hisense,Electronics,Home Entertainment,Televisions,each,23990.0,2020-12-07
+259,Acer I Series 43 inch 4K Smart TV,Acer,Electronics,Home Entertainment,Televisions,each,25999.0,2022-09-02
+260,Toshiba 43 inch 4K Smart TV,Toshiba,Electronics,Home Entertainment,Televisions,each,24990.0,2024-10-29
+261,Voltas 1.5 Ton 3 Star Inverter Split AC,Voltas,Electronics,Large Appliances,ACs,each,36990.0,2023-04-05
+262,LG 1.5 Ton 5 Star Dual Inverter Split AC,LG,Electronics,Large Appliances,ACs,each,47990.0,2024-10-16
+263,Daikin 1.5 Ton 3 Star Inverter Split AC,Daikin,Electronics,Large Appliances,ACs,each,42990.0,2019-06-22
+264,Samsung 1.5 Ton 3 Star Inverter Split AC,Samsung,Electronics,Large Appliances,ACs,each,39990.0,2021-08-03
+265,Carrier 1.5 Ton 3 Star Inverter Split AC,Carrier,Electronics,Large Appliances,ACs,each,38990.0,2022-09-14
+266,Blue Star 1.5 Ton 3 Star Inverter Split AC,Blue Star,Electronics,Large Appliances,ACs,each,38490.0,2021-01-12
+267,Hitachi 1.5 Ton 3 Star Inverter Split AC,Hitachi,Electronics,Large Appliances,ACs,each,40990.0,2022-10-01
+268,Lloyd 1.5 Ton 3 Star Inverter Split AC,Lloyd,Electronics,Large Appliances,ACs,each,34990.0,2020-04-27
+269,Panasonic 1.5 Ton 3 Star Inverter Split AC,Panasonic,Electronics,Large Appliances,ACs,each,41990.0,2021-08-25
+270,HP 15s Intel Core i3 Laptop,HP,Electronics,Computers,Laptops,each,38990.0,2022-10-02
+271,HP Victus Gaming Laptop Ryzen 5,HP,Electronics,Computers,Laptops,each,62990.0,2023-08-10
+272,Dell Inspiron 15 Intel Core i5 Laptop,Dell,Electronics,Computers,Laptops,each,52990.0,2021-04-26
+273,Dell Vostro 3520 Intel Core i3 Laptop,Dell,Electronics,Computers,Laptops,each,39990.0,2025-04-28
+274,Lenovo IdeaPad Slim 3 Ryzen 5 Laptop,Lenovo,Electronics,Computers,Laptops,each,43990.0,2019-05-22
+275,Lenovo LOQ Gaming Laptop Core i5,Lenovo,Electronics,Computers,Laptops,each,67990.0,2024-11-17
+276,ASUS Vivobook 15 Intel Core i5 Laptop,ASUS,Electronics,Computers,Laptops,each,46990.0,2025-06-06
+277,Acer Aspire Lite Ryzen 5 Laptop,Acer,Electronics,Computers,Laptops,each,35990.0,2025-07-10
+278,Apple MacBook Air M2 13 inch,Apple,Electronics,Computers,Laptops,each,99900.0,2025-06-13
+279,MSI Thin GF63 Gaming Laptop,MSI,Electronics,Computers,Laptops,each,56990.0,2020-05-18
+280,HP Pavilion 14 Intel Core i5 Laptop,HP,Electronics,Computers,Laptops,each,61990.0,2020-02-02
+281,Samsung Galaxy Tab A9+ 64GB,Samsung,Electronics,Computers,Tablets,each,17999.0,2022-09-11
+282,Apple iPad 10th Gen 64GB,Apple,Electronics,Computers,Tablets,each,34900.0,2019-09-16
+283,Lenovo Tab M10 3rd Gen,Lenovo,Electronics,Computers,Tablets,each,14999.0,2019-03-02
+284,Realme Pad 2 Wi-Fi,Realme,Electronics,Computers,Tablets,each,17999.0,2025-03-02
+285,Logitech M331 Silent Wireless Mouse,Logitech,Electronics,Computers,Computer Accessories,each,1295.0,2021-01-18
+286,Logitech K380 Bluetooth Keyboard,Logitech,Electronics,Computers,Computer Accessories,each,2995.0,2020-02-07
+287,HP Wireless Mouse 220,HP,Electronics,Computers,Computer Accessories,each,899.0,2022-08-28
+288,Dell KB216 Wired Keyboard,Dell,Electronics,Computers,Computer Accessories,each,799.0,2019-03-01
+289,SanDisk Ultra Dual Drive 128GB Pen Drive,SanDisk,Electronics,Computers,Computer Accessories,each,1099.0,2025-03-20
+290,Samsung T7 Portable SSD 1TB,Samsung,Electronics,Computers,Computer Accessories,each,9999.0,2023-08-12
+291,WD Elements 1TB Portable HDD,WD,Electronics,Computers,Computer Accessories,each,4499.0,2021-02-03
+292,TP-Link Archer C6 Wi-Fi Router,TP-Link,Electronics,Computers,Computer Accessories,each,2599.0,2021-10-19
+293,Mi Power Bank 3i 20000mAh,Mi,Electronics,Mobiles,Power & Charging,each,2299.0,2025-01-20
+294,Ambrane 10000mAh Power Bank,Ambrane,Electronics,Mobiles,Power & Charging,each,1199.0,2024-05-24
+295,Anker PowerCore 20000mAh Power Bank,Anker,Electronics,Mobiles,Power & Charging,each,3499.0,2023-05-04
+296,Samsung 25W Fast Charger,Samsung,Electronics,Mobiles,Power & Charging,each,1499.0,2023-09-15
+297,Apple 20W USB-C Power Adapter,Apple,Electronics,Mobiles,Power & Charging,each,1900.0,2025-01-14
+298,boAt WCD 20W Wall Charger,boAt,Electronics,Mobiles,Power & Charging,each,599.0,2021-05-24
+299,Realme SuperVOOC 65W Charger,Realme,Electronics,Mobiles,Power & Charging,each,1499.0,2023-07-19
+300,Portronics Konnect C USB-C Cable,Portronics,Electronics,Mobiles,Power & Charging,each,399.0,2023-05-20
+301,Puma Men's Round Neck Cotton T-Shirt,Puma,Fashion,Menswear,Men's Topwear,each,999.0,2023-10-17
+302,Adidas Men's Essentials Logo T-Shirt,Adidas,Fashion,Menswear,Men's Topwear,each,1499.0,2022-05-01
+303,Levi's Men's Graphic Print T-Shirt,Levi's,Fashion,Menswear,Men's Topwear,each,1199.0,2020-12-10
+304,Allen Solly Men's Polo T-Shirt,Allen Solly,Fashion,Menswear,Men's Topwear,each,1299.0,2023-02-12
+305,Van Heusen Men's Formal Shirt,Van Heusen,Fashion,Menswear,Men's Topwear,each,1799.0,2022-03-07
+306,Peter England Men's Casual Shirt,Peter England,Fashion,Menswear,Men's Topwear,each,1299.0,2019-02-19
+307,U.S. Polo Assn. Men's Polo T-Shirt,U.S. Polo Assn.,Fashion,Menswear,Men's Topwear,each,1699.0,2021-05-16
+308,Roadster Men's Pullover Hoodie,Roadster,Fashion,Menswear,Men's Topwear,each,1599.0,2023-10-13
+309,Jack & Jones Men's Puffer Jacket,Jack & Jones,Fashion,Menswear,Men's Topwear,each,3999.0,2023-06-02
+310,Puma Men's Fleece Sweatshirt,Puma,Fashion,Menswear,Men's Topwear,each,2499.0,2024-07-08
+311,Wrogn Men's Slim Fit Casual Shirt,Wrogn,Fashion,Menswear,Men's Topwear,each,1499.0,2023-05-13
+312,H&M Men's Regular Fit Cotton T-Shirt,H&M,Fashion,Menswear,Men's Topwear,each,799.0,2020-02-04
+313,Adidas Men's Zip Hoodie,Adidas,Fashion,Menswear,Men's Topwear,each,3299.0,2021-09-01
+314,Levi's 511 Slim Fit Jeans,Levi's,Fashion,Menswear,Men's Bottomwear,each,3299.0,2021-10-12
+315,Wrangler Men's Straight Fit Jeans,Wrangler,Fashion,Menswear,Men's Bottomwear,each,2299.0,2022-12-13
+316,Lee Men's Slim Fit Jeans,Lee,Fashion,Menswear,Men's Bottomwear,each,2499.0,2021-01-02
+317,Pepe Jeans Men's Tapered Jeans,Pepe Jeans,Fashion,Menswear,Men's Bottomwear,each,2599.0,2020-12-16
+318,Puma Men's Track Pants,Puma,Fashion,Menswear,Men's Bottomwear,each,1999.0,2019-11-28
+319,Adidas Men's Training Shorts,Adidas,Fashion,Menswear,Men's Bottomwear,each,1799.0,2022-02-20
+320,H&M Women's Floral Dress,H&M,Fashion,Womenswear,Women's Western Wear,each,1999.0,2023-02-04
+321,Vero Moda Women's Midi Dress,Vero Moda,Fashion,Womenswear,Women's Western Wear,each,2299.0,2020-12-07
+322,ONLY Women's Cotton Top,ONLY,Fashion,Womenswear,Women's Western Wear,each,1299.0,2022-12-27
+323,Max Women's Casual Top,Max,Fashion,Womenswear,Women's Western Wear,each,699.0,2023-02-20
+324,Tokyo Talkies Women's Printed Top,Tokyo Talkies,Fashion,Womenswear,Women's Western Wear,each,599.0,2021-11-16
+325,Levi's Women's High Rise Skinny Jeans,Levi's,Fashion,Womenswear,Women's Western Wear,each,3299.0,2020-07-10
+326,Puma Women's Training Leggings,Puma,Fashion,Womenswear,Women's Western Wear,each,1799.0,2020-05-13
+327,Allen Solly Women's Formal Shirt,Allen Solly,Fashion,Womenswear,Women's Western Wear,each,1599.0,2020-05-13
+328,Biba Anarkali Kurta Set,Biba,Fashion,Womenswear,Women's Ethnic Wear,each,2999.0,2024-04-11
+329,W Cotton Straight Kurta,W,Fashion,Womenswear,Women's Ethnic Wear,each,1299.0,2023-09-17
+330,Aurelia Printed Kurta Set,Aurelia,Fashion,Womenswear,Women's Ethnic Wear,each,1799.0,2019-11-17
+331,Libas Embroidered Kurta Set,Libas,Fashion,Womenswear,Women's Ethnic Wear,each,2199.0,2024-02-20
+332,Global Desi Printed Maxi Kurta,Global Desi,Fashion,Womenswear,Women's Ethnic Wear,each,1699.0,2019-10-19
+333,Fabindia Women's Cotton Kurta,Fabindia,Fashion,Womenswear,Women's Ethnic Wear,each,1990.0,2022-02-25
+334,Nalli Kanjivaram Silk Saree,Nalli,Fashion,Womenswear,Women's Ethnic Wear,each,15000.0,2021-07-31
+335,Soch Banarasi Silk Saree,Soch,Fashion,Womenswear,Women's Ethnic Wear,each,6999.0,2021-02-19
+336,Anouk Ethnic Palazzo Kurta Set,Anouk,Fashion,Womenswear,Women's Ethnic Wear,each,2299.0,2022-09-15
+337,Biba Festive Silk Lehenga,Biba,Fashion,Womenswear,Women's Ethnic Wear,each,8999.0,2023-06-17
+338,Manyavar Kurta Pyjama Set,Manyavar,Fashion,Menswear,Men's Ethnic Wear,each,3999.0,2021-02-11
+339,Manyavar Nehru Jacket,Manyavar,Fashion,Menswear,Men's Ethnic Wear,each,3499.0,2025-02-04
+340,Fabindia Men's Cotton Kurta,Fabindia,Fashion,Menswear,Men's Ethnic Wear,each,2290.0,2023-03-18
+341,Raymond Ethnix Kurta Set,Raymond,Fashion,Menswear,Men's Ethnic Wear,each,3299.0,2023-03-16
+342,Soch Men's Festive Sherwani Set,Soch,Fashion,Menswear,Men's Ethnic Wear,each,9999.0,2019-08-15
+343,Puma Softride Running Shoes,Puma,Fashion,Footwear,Sports Shoes,each,3499.0,2019-04-28
+344,Adidas Runfalcon Running Shoes,Adidas,Fashion,Footwear,Sports Shoes,each,3999.0,2021-02-28
+345,Nike Revolution 6 Running Shoes,Nike,Fashion,Footwear,Sports Shoes,each,3695.0,2021-09-25
+346,Campus Running Shoes,Campus,Fashion,Footwear,Sports Shoes,each,1799.0,2025-08-12
+347,Reebok Energen Run Shoes,Reebok,Fashion,Footwear,Sports Shoes,each,2499.0,2022-06-24
+348,ASICS Gel-Contend Running Shoes,ASICS,Fashion,Footwear,Sports Shoes,each,4299.0,2020-02-29
+349,Skechers Go Walk Walking Shoes,Skechers,Fashion,Footwear,Sports Shoes,each,4499.0,2020-11-22
+350,Sparx Men's Sports Shoes,Sparx,Fashion,Footwear,Sports Shoes,each,1299.0,2024-12-19
+351,Bata Power Sports Shoes,Bata,Fashion,Footwear,Sports Shoes,each,1999.0,2025-01-28
+352,Crocs Classic Clog,Crocs,Fashion,Footwear,Casual Footwear & Sandals,each,3495.0,2023-07-15
+353,Bata Men's Sandals,Bata,Fashion,Footwear,Casual Footwear & Sandals,each,1299.0,2021-09-09
+354,Woodland Casual Shoes,Woodland,Fashion,Footwear,Casual Footwear & Sandals,each,4295.0,2020-11-08
+355,Paragon Flip Flops,Paragon,Fashion,Footwear,Casual Footwear & Sandals,each,299.0,2021-02-08
+356,Puma Flip Flops,Puma,Fashion,Footwear,Casual Footwear & Sandals,each,999.0,2019-08-25
+357,Red Tape Men's Casual Sneakers,Red Tape,Fashion,Footwear,Casual Footwear & Sandals,each,2299.0,2019-07-30
+358,Metro Women's Casual Sandals,Metro,Fashion,Footwear,Casual Footwear & Sandals,each,1999.0,2021-09-08
+359,Jockey Men's Cotton Vest Pack of 2,Jockey,Fashion,Innerwear,Innerwear,each,749.0,2022-01-08
+360,Jockey Women's T-Shirt Bra,Jockey,Fashion,Innerwear,Innerwear,each,899.0,2021-06-02
+361,Rupa Frontline Men's Brief Pack of 3,Rupa Frontline,Fashion,Innerwear,Innerwear,each,449.0,2023-02-22
+362,Lux Cozi Men's Vest Pack of 3,Lux Cozi,Fashion,Innerwear,Innerwear,each,499.0,2019-08-09
+363,Amante Women's Padded Bra,Amante,Fashion,Innerwear,Innerwear,each,1099.0,2021-06-03
+364,Titan Neo Analog Men's Watch,Titan,Fashion,Accessories,Watches,each,4995.0,2020-05-19
+365,Fastrack Analog Casual Watch,Fastrack,Fashion,Accessories,Watches,each,1795.0,2023-10-27
+366,Casio F-91W Digital Watch,Casio,Fashion,Accessories,Watches,each,1295.0,2023-11-08
+367,Sonata Analog Men's Watch,Sonata,Fashion,Accessories,Watches,each,1295.0,2022-06-18
+368,Timex Easy Reader Analog Watch,Timex,Fashion,Accessories,Watches,each,3495.0,2023-03-22
+369,Fossil Grant Chronograph Watch,Fossil,Fashion,Accessories,Watches,each,9995.0,2021-04-28
+370,Ray-Ban Aviator Sunglasses,Ray-Ban,Fashion,Accessories,Sunglasses & Wallets,each,8990.0,2022-05-17
+371,Fastrack Wayfarer Sunglasses,Fastrack,Fashion,Accessories,Sunglasses & Wallets,each,1099.0,2021-10-28
+372,Hidesign Men's Leather Wallet,Hidesign,Fashion,Accessories,Sunglasses & Wallets,each,2490.0,2019-10-15
+373,Woodland Men's Leather Wallet,Woodland,Fashion,Accessories,Sunglasses & Wallets,each,1295.0,2019-09-19
+374,Titan Glares Aviator Sunglasses,Titan,Fashion,Accessories,Sunglasses & Wallets,each,3500.0,2023-10-15
+375,Tommy Hilfiger Men's Leather Wallet,Tommy Hilfiger,Fashion,Accessories,Sunglasses & Wallets,each,2999.0,2023-08-06
+376,Wildcraft Laptop Backpack 35L,Wildcraft,Fashion,Accessories,Bags & Backpacks,each,1899.0,2025-02-14
+377,American Tourister Casual Backpack,American Tourister,Fashion,Accessories,Bags & Backpacks,each,2099.0,2021-06-17
+378,Skybags School Backpack,Skybags,Fashion,Accessories,Bags & Backpacks,each,1599.0,2020-12-14
+379,Safari Cabin Trolley Bag,Safari,Fashion,Accessories,Bags & Backpacks,each,3999.0,2019-09-28
+380,Puma Phase Backpack,Puma,Fashion,Accessories,Bags & Backpacks,each,1299.0,2021-09-28
+381,Nivea Soft Light Moisturising Cream 200 ml,Nivea,Beauty & Personal Care,Skincare,Skincare,200 ml,299.0,2022-07-16
+382,Nivea Nourishing Body Lotion 400 ml,Nivea,Beauty & Personal Care,Skincare,Skincare,400 ml,370.0,2021-07-21
+383,Cetaphil Gentle Skin Cleanser 250 ml,Cetaphil,Beauty & Personal Care,Skincare,Skincare,250 ml,620.0,2020-10-10
+384,Himalaya Purifying Neem Face Wash 150 ml,Himalaya,Beauty & Personal Care,Skincare,Skincare,150 ml,185.0,2023-04-20
+385,Mamaearth Vitamin C Face Wash 100 ml,Mamaearth,Beauty & Personal Care,Skincare,Skincare,100 ml,299.0,2022-11-01
+386,Mamaearth Ubtan Face Wash 100 ml,Mamaearth,Beauty & Personal Care,Skincare,Skincare,100 ml,299.0,2021-03-07
+387,Lakme Sun Expert Ultra Matte Gel SPF 50 50 ml,Lakme,Beauty & Personal Care,Skincare,Skincare,50 ml,399.0,2023-11-27
+388,Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 50 88 ml,Neutrogena,Beauty & Personal Care,Skincare,Skincare,88 ml,649.0,2025-02-10
+389,The Derma Co Hyaluronic Sunscreen Gel SPF 50 50 g,The Derma Co,Beauty & Personal Care,Skincare,Skincare,50 g,499.0,2022-01-05
+390,Minimalist 10% Niacinamide Face Serum 30 ml,Minimalist,Beauty & Personal Care,Skincare,Skincare,30 ml,599.0,2020-03-10
+391,Pond's Cold Cream 100 ml,Pond's,Beauty & Personal Care,Skincare,Skincare,100 ml,120.0,2023-02-07
+392,Garnier Bright Complete Vitamin C Serum 30 ml,Garnier,Beauty & Personal Care,Skincare,Skincare,30 ml,399.0,2019-05-20
+393,Plum Green Tea Pore Cleansing Face Wash 100 ml,Plum,Beauty & Personal Care,Skincare,Skincare,100 ml,345.0,2022-06-03
+394,Vaseline Intensive Care Deep Restore Lotion 400 ml,Vaseline,Beauty & Personal Care,Skincare,Skincare,400 ml,330.0,2019-05-19
+395,Dove Intense Repair Shampoo 340 ml,Dove,Beauty & Personal Care,Haircare,Haircare,340 ml,340.0,2023-05-31
+396,Head & Shoulders Cool Menthol Shampoo 340 ml,Head & Shoulders,Beauty & Personal Care,Haircare,Haircare,340 ml,330.0,2022-05-12
+397,Clinic Plus Strong & Long Shampoo 340 ml,Clinic Plus,Beauty & Personal Care,Haircare,Haircare,340 ml,190.0,2019-08-22
+398,Pantene Hair Fall Control Shampoo 340 ml,Pantene,Beauty & Personal Care,Haircare,Haircare,340 ml,290.0,2022-02-27
+399,TRESemme Keratin Smooth Shampoo 340 ml,TRESemme,Beauty & Personal Care,Haircare,Haircare,340 ml,380.0,2023-04-02
+400,Sunsilk Black Shine Shampoo 340 ml,Sunsilk,Beauty & Personal Care,Haircare,Haircare,340 ml,230.0,2020-07-12
+401,L'Oreal Paris Total Repair 5 Shampoo 340 ml,L'Oreal Paris,Beauty & Personal Care,Haircare,Haircare,340 ml,330.0,2019-04-13
+402,Mamaearth Onion Hair Oil 250 ml,Mamaearth,Beauty & Personal Care,Haircare,Haircare,250 ml,349.0,2022-10-27
+403,Bajaj Almond Drops Hair Oil 200 ml,Bajaj,Beauty & Personal Care,Haircare,Haircare,200 ml,190.0,2022-12-11
+404,Parachute Advansed Coconut Hair Oil 250 ml,Parachute,Beauty & Personal Care,Haircare,Haircare,250 ml,140.0,2022-07-01
+405,Indulekha Bringha Hair Oil 100 ml,Indulekha,Beauty & Personal Care,Haircare,Haircare,100 ml,499.0,2020-05-22
+406,Kesh King Ayurvedic Hair Oil 100 ml,Kesh King,Beauty & Personal Care,Haircare,Haircare,100 ml,240.0,2020-08-02
+407,WOW Skin Science Apple Cider Vinegar Shampoo 300 ml,WOW Skin Science,Beauty & Personal Care,Haircare,Haircare,300 ml,499.0,2021-11-20
+408,Matrix Biolage Smoothproof Conditioner 196 ml,Matrix,Beauty & Personal Care,Haircare,Haircare,196 ml,650.0,2022-06-06
+409,Dove Cream Beauty Bathing Bar Pack of 3 3 x 100 g,Dove,Beauty & Personal Care,Bath & Body,Bath & Body,3 x 100 g,215.0,2022-06-30
+410,Lux Soft Touch Soap Pack of 4 4 x 100 g,Lux,Beauty & Personal Care,Bath & Body,Bath & Body,4 x 100 g,190.0,2019-03-10
+411,Pears Pure & Gentle Soap Pack of 3 3 x 125 g,Pears,Beauty & Personal Care,Bath & Body,Bath & Body,3 x 125 g,240.0,2021-08-13
+412,Dettol Original Soap Pack of 4 4 x 125 g,Dettol,Beauty & Personal Care,Bath & Body,Bath & Body,4 x 125 g,210.0,2022-10-08
+413,Santoor Sandal & Turmeric Soap Pack of 4 4 x 100 g,Santoor,Beauty & Personal Care,Bath & Body,Bath & Body,4 x 100 g,185.0,2021-05-29
+414,Lifebuoy Total 10 Soap Pack of 4 4 x 100 g,Lifebuoy,Beauty & Personal Care,Bath & Body,Bath & Body,4 x 100 g,160.0,2019-10-20
+415,Mysore Sandal Soap Pack of 3 3 x 75 g,Mysore Sandal,Beauty & Personal Care,Bath & Body,Bath & Body,3 x 75 g,290.0,2020-12-12
+416,Himalaya Nourishing Body Lotion 400 ml,Himalaya,Beauty & Personal Care,Bath & Body,Bath & Body,400 ml,320.0,2022-05-18
+417,Colgate Strong Teeth Toothpaste 200 g,Colgate,Beauty & Personal Care,Oral Care,Oral Care,200 g,120.0,2021-09-13
+418,Pepsodent Germicheck Toothpaste 200 g,Pepsodent,Beauty & Personal Care,Oral Care,Oral Care,200 g,105.0,2020-02-25
+419,Sensodyne Repair & Protect Toothpaste 100 g,Sensodyne,Beauty & Personal Care,Oral Care,Oral Care,100 g,215.0,2022-01-27
+420,Dabur Red Toothpaste 200 g,Dabur,Beauty & Personal Care,Oral Care,Oral Care,200 g,110.0,2022-11-19
+421,Close Up Ever Fresh Gel Toothpaste 150 g,Close Up,Beauty & Personal Care,Oral Care,Oral Care,150 g,105.0,2021-09-26
+422,Oral-B Medium Toothbrush Pack of 3 3 pc,Oral-B,Beauty & Personal Care,Oral Care,Oral Care,3 pc,130.0,2021-07-14
+423,Listerine Cool Mint Mouthwash 500 ml,Listerine,Beauty & Personal Care,Oral Care,Oral Care,500 ml,330.0,2025-08-11
+424,Patanjali Dant Kanti Toothpaste 200 g,Patanjali,Beauty & Personal Care,Oral Care,Oral Care,200 g,105.0,2020-08-29
+425,Fogg Scent Xpressio Body Spray 150 ml,Fogg,Beauty & Personal Care,Fragrance,Deodorants & Fragrance,150 ml,249.0,2023-01-26
+426,Axe Dark Temptation Deodorant 150 ml,Axe,Beauty & Personal Care,Fragrance,Deodorants & Fragrance,150 ml,219.0,2022-01-15
+427,Nivea Men Fresh Active Deodorant 150 ml,Nivea Men,Beauty & Personal Care,Fragrance,Deodorants & Fragrance,150 ml,229.0,2021-02-26
+428,Engage On Woman Deodorant 150 ml,Engage,Beauty & Personal Care,Fragrance,Deodorants & Fragrance,150 ml,199.0,2020-04-23
+429,Park Avenue Storm Deodorant 150 ml,Park Avenue,Beauty & Personal Care,Fragrance,Deodorants & Fragrance,150 ml,199.0,2023-05-13
+430,Wild Stone Edge Perfume Spray 120 ml,Wild Stone,Beauty & Personal Care,Fragrance,Deodorants & Fragrance,120 ml,299.0,2022-06-04
+431,Set Wet Cool Charm Deodorant 150 ml,Set Wet,Beauty & Personal Care,Fragrance,Deodorants & Fragrance,150 ml,179.0,2023-07-05
+432,Denver Hamilton Deodorant 165 ml,Denver,Beauty & Personal Care,Fragrance,Deodorants & Fragrance,165 ml,189.0,2021-10-16
+433,Skinn by Titan Celeste Eau de Parfum Women 50 ml,Skinn by Titan,Beauty & Personal Care,Fragrance,Deodorants & Fragrance,50 ml,1995.0,2019-06-28
+434,Skinn by Titan Raw Eau de Parfum Men 50 ml,Skinn by Titan,Beauty & Personal Care,Fragrance,Deodorants & Fragrance,50 ml,1995.0,2020-03-19
+435,Lakme 9to5 Primer + Matte Lipstick,Lakme,Beauty & Personal Care,Makeup,Makeup,each,550.0,2019-03-20
+436,Lakme Eyeconic Kajal,Lakme,Beauty & Personal Care,Makeup,Makeup,each,199.0,2020-10-30
+437,Maybelline Fit Me Matte Foundation 30 ml,Maybelline,Beauty & Personal Care,Makeup,Makeup,30 ml,549.0,2023-10-24
+438,Maybelline Colossal Kajal,Maybelline,Beauty & Personal Care,Makeup,Makeup,each,249.0,2023-06-01
+439,Sugar Cosmetics Matte Attack Transferproof Lipstick,Sugar Cosmetics,Beauty & Personal Care,Makeup,Makeup,each,699.0,2023-11-05
+440,Nykaa Matte to Last Lipstick,Nykaa,Beauty & Personal Care,Makeup,Makeup,each,399.0,2020-07-25
+441,Revlon Super Lustrous Lipstick,Revlon,Beauty & Personal Care,Makeup,Makeup,each,749.0,2019-05-28
+442,L'Oreal Paris Infallible Foundation 30 ml,L'Oreal Paris,Beauty & Personal Care,Makeup,Makeup,30 ml,999.0,2021-03-01
+443,Colorbar Velvet Matte Lipstick,Colorbar,Beauty & Personal Care,Makeup,Makeup,each,650.0,2021-01-03
+444,Lakme Absolute Perfect Radiance Compact,Lakme,Beauty & Personal Care,Makeup,Makeup,each,450.0,2024-12-29
+445,Gillette Guard Razor With 2 Cartridges,Gillette,Beauty & Personal Care,Men's Grooming,Men's Grooming,each,75.0,2021-08-04
+446,Gillette Mach3 Razor,Gillette,Beauty & Personal Care,Men's Grooming,Men's Grooming,each,229.0,2023-11-16
+447,Beardo Beard Growth Oil 50 ml,Beardo,Beauty & Personal Care,Men's Grooming,Men's Grooming,50 ml,450.0,2022-01-28
+448,Ustraa Beard Wash 100 ml,Ustraa,Beauty & Personal Care,Men's Grooming,Men's Grooming,100 ml,250.0,2019-10-29
+449,Bombay Shaving Company Shaving Foam 266 g,Bombay Shaving Company,Beauty & Personal Care,Men's Grooming,Men's Grooming,266 g,220.0,2024-11-27
+450,Park Avenue Aftershave Lotion 100 ml,Park Avenue,Beauty & Personal Care,Men's Grooming,Men's Grooming,100 ml,215.0,2023-10-01
+451,Prestige Svachh Pressure Cooker 5 L,Prestige,Home & Lifestyle,Kitchen,Cookware,5 L,2250.0,2019-05-02
+452,Hawkins Contura Pressure Cooker 3 L,Hawkins,Home & Lifestyle,Kitchen,Cookware,3 L,1950.0,2019-08-24
+453,Pigeon Favourite Induction Base Cookware Set,Pigeon,Home & Lifestyle,Kitchen,Cookware,each,1399.0,2022-10-08
+454,Prestige Omega Deluxe Non-Stick Kadai,Prestige,Home & Lifestyle,Kitchen,Cookware,each,1299.0,2020-11-18
+455,Vinod Stainless Steel Casserole Set,Vinod,Home & Lifestyle,Kitchen,Cookware,each,1599.0,2025-01-21
+456,Wonderchef Nutri-Pot Non-Stick Pot,Wonderchef,Home & Lifestyle,Kitchen,Cookware,each,1499.0,2023-10-15
+457,Milton Pro Cook Stainless Steel Pot,Milton,Home & Lifestyle,Kitchen,Cookware,each,1199.0,2023-08-26
+458,Tefal Non-Stick Fry Pan,Tefal,Home & Lifestyle,Kitchen,Cookware,each,1799.0,2020-09-28
+459,Cello Non-Stick Tawa,Cello,Home & Lifestyle,Kitchen,Cookware,each,899.0,2021-06-18
+460,Borosil Stainless Steel Pressure Cooker 3 L,Borosil,Home & Lifestyle,Kitchen,Cookware,3 L,2499.0,2021-04-05
+461,Borosil Vision Glass Dinner Set,Borosil,Home & Lifestyle,Kitchen,Dinnerware,each,1899.0,2020-07-29
+462,Cello Opalware Dinner Set 18 Pcs,Cello,Home & Lifestyle,Kitchen,Dinnerware,each,1699.0,2023-09-10
+463,Larah by Borosil Opalware Dinner Set 19 Pcs,Larah by Borosil,Home & Lifestyle,Kitchen,Dinnerware,each,2499.0,2024-03-12
+464,Corelle Livingware Dinner Set,Corelle,Home & Lifestyle,Kitchen,Dinnerware,each,2999.0,2021-03-15
+465,Cello Imperial Melamine Dinner Set,Cello,Home & Lifestyle,Kitchen,Dinnerware,each,1399.0,2020-10-18
+466,Philips Air Fryer HD9200,Philips,Home & Lifestyle,Kitchen,Kitchen Appliances,each,7999.0,2024-03-01
+467,Prestige Iris Mixer Grinder 750W,Prestige,Home & Lifestyle,Kitchen,Kitchen Appliances,each,4299.0,2023-11-19
+468,Bajaj Rex Mixer Grinder 500W,Bajaj,Home & Lifestyle,Kitchen,Kitchen Appliances,each,2999.0,2025-05-24
+469,Preethi Zodiac Mixer Grinder,Preethi,Home & Lifestyle,Kitchen,Kitchen Appliances,each,9199.0,2023-07-02
+470,Butterfly Jet Elite Mixer Grinder,Butterfly,Home & Lifestyle,Kitchen,Kitchen Appliances,each,3999.0,2020-01-24
+471,Pigeon Induction Cooktop,Pigeon,Home & Lifestyle,Kitchen,Kitchen Appliances,each,1999.0,2023-03-09
+472,Philips Daily Collection Induction Cooktop,Philips,Home & Lifestyle,Kitchen,Kitchen Appliances,each,2495.0,2020-02-23
+473,Eureka Forbes Aquaguard Water Purifier,Eureka Forbes,Home & Lifestyle,Kitchen,Kitchen Appliances,each,14999.0,2023-08-06
+474,Milton Thermosteel Flask 1 L,Milton,Home & Lifestyle,Kitchen,Storage & Bottles,1 L,1099.0,2021-07-20
+475,Cello Puro Steel-X Water Bottle 1 L,Cello,Home & Lifestyle,Kitchen,Storage & Bottles,1 L,499.0,2019-09-01
+476,Milton Duo DLX Lunch Box,Milton,Home & Lifestyle,Kitchen,Storage & Bottles,each,899.0,2023-07-31
+477,Signoraware Airtight Container Set,Signoraware,Home & Lifestyle,Kitchen,Storage & Bottles,each,699.0,2021-10-19
+478,Borosil Hydra Glass Bottle 1 L,Borosil,Home & Lifestyle,Kitchen,Storage & Bottles,1 L,549.0,2020-02-26
+479,Cello Checkers Storage Container Set,Cello,Home & Lifestyle,Kitchen,Storage & Bottles,each,599.0,2024-09-11
+480,Wakefit Orthopedic Memory Foam Mattress Queen,Wakefit,Home & Lifestyle,Furnishing,Bedding & Furnishing,each,12999.0,2021-11-10
+481,Wakefit Memory Foam Pillow,Wakefit,Home & Lifestyle,Furnishing,Bedding & Furnishing,each,1299.0,2025-07-06
+482,Bombay Dyeing Cotton Double Bedsheet Set,Bombay Dyeing,Home & Lifestyle,Furnishing,Bedding & Furnishing,each,1199.0,2019-03-16
+483,Spaces Cotton Bedsheet King,Spaces,Home & Lifestyle,Furnishing,Bedding & Furnishing,each,1499.0,2022-01-22
+484,Raymond Home Quilted Duvet Double,Raymond Home,Home & Lifestyle,Furnishing,Bedding & Furnishing,each,2499.0,2024-09-07
+485,Welspun Soft Cotton Bath Towel,Welspun,Home & Lifestyle,Furnishing,Bedding & Furnishing,each,599.0,2020-03-03
+486,Philips LED Bulb 9W Pack of 4,Philips,Home & Lifestyle,Lighting,Lighting,each,499.0,2021-09-04
+487,Syska LED Bulb 12W Pack of 2,Syska,Home & Lifestyle,Lighting,Lighting,each,299.0,2020-10-11
+488,Wipro Garnet 9W LED Bulb Pack of 4,Wipro,Home & Lifestyle,Lighting,Lighting,each,449.0,2023-09-30
+489,Havells LED Batten 20W,Havells,Home & Lifestyle,Lighting,Lighting,each,599.0,2022-10-06
+490,Philips Festive LED String Lights,Philips,Home & Lifestyle,Lighting,Lighting,each,799.0,2022-12-18
+491,Havells Stealth Ceiling Fan 1200mm,Havells,Home & Lifestyle,Cooling,Fans & Cooling,each,3299.0,2022-11-17
+492,Usha Ceiling Fan 1200mm,Usha,Home & Lifestyle,Cooling,Fans & Cooling,each,2599.0,2022-12-15
+493,Orient Electric Aeroslim Ceiling Fan,Orient Electric,Home & Lifestyle,Cooling,Fans & Cooling,each,3799.0,2022-03-08
+494,Bajaj Pygmy Table Fan,Bajaj,Home & Lifestyle,Cooling,Fans & Cooling,each,1699.0,2019-08-25
+495,Symphony Diet 12T Personal Air Cooler,Symphony,Home & Lifestyle,Cooling,Fans & Cooling,each,5999.0,2021-06-15
+496,Bajaj New Shakti 15L Storage Water Heater,Bajaj,Home & Lifestyle,Heating,Heating & Water Heaters,each,6499.0,2020-09-30
+497,Havells Instanio 3L Instant Water Heater,Havells,Home & Lifestyle,Heating,Heating & Water Heaters,each,3499.0,2019-05-16
+498,Crompton Arno Neo 15L Storage Water Heater,Crompton,Home & Lifestyle,Heating,Heating & Water Heaters,each,6799.0,2019-09-19
+499,Usha Room Heater 2000W,Usha,Home & Lifestyle,Heating,Heating & Water Heaters,each,2299.0,2020-09-03
+500,Orient Electric Fan Room Heater,Orient Electric,Home & Lifestyle,Heating,Heating & Water Heaters,each,2699.0,2022-10-05

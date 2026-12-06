@@ -1,0 +1,11 @@
+city_id,city_name,state,region,city_tier,climate_seasonality_profile,simulated_demand_scale,summer_intensity,winter_intensity,monsoon_intensity,simulated_regional_characteristics
+1,Bengaluru,Karnataka,South,Metro,"Moderate tropical highland: mild summer, mild winter, moderate monsoon",1.35,0.7,0.35,0.9,Simulated: higher electronics/beauty affinity; strong coffee preference; Nandini dairy home market
+2,Mumbai,Maharashtra,West,Metro,"Tropical coastal: hot humid summer, very heavy monsoon, negligible winter",1.4,1.0,0.3,1.3,Simulated: fashion-forward; Ganesh Chaturthi hub; Navratri moderate
+3,Delhi NCR,Delhi / Haryana / Uttar Pradesh,North,Metro,"Continental extremes: very hot summer, cold winter, moderate monsoon",1.55,1.2,1.3,0.7,Simulated: largest volume; strong Diwali/Holi/Raksha Bandhan; heating demand in winter
+4,Hyderabad,Telangana,South,Metro,"Semi-arid: hot summer, mild winter, moderate monsoon",1.0,1.15,0.5,0.7,"Simulated: strong Eid, Sankranti and Ganesh Chaturthi effects"
+5,Chennai,Tamil Nadu,South,Metro,"Hot humid coastal: hot summer, very mild winter (single simplified monsoon window)",0.85,1.15,0.15,0.8,Simulated: strongest Pongal and Tamil New Year; filter-coffee preference; low heater demand
+6,Pune,Maharashtra,West,Tier-1,"Moderate: warm summer, mild winter, moderate monsoon",0.8,0.9,0.7,1.0,Simulated: Ganesh Chaturthi hub; student/IT population drives electronics
+7,Kolkata,West Bengal,East,Metro,"Humid subtropical: hot humid summer, heavy monsoon, mild winter",0.75,1.0,0.6,1.2,Simulated: Durga Puja is the dominant festival; strong sweets & mustard-oil preference; Christmas notable
+8,Ahmedabad,Gujarat,West,Tier-1,"Hot arid: very hot summer, mild winter, light monsoon",0.65,1.25,0.6,0.6,Simulated: Navratri/Garba and Uttarayan strong; snack/namkeen heavy
+9,Jaipur,Rajasthan,North-West,Tier-2,"Hot semi-arid: very hot summer, cool winter, light monsoon",0.4,1.25,1.2,0.5,Simulated: strong Diwali/Holi/Raksha Bandhan; ethnic-wear affinity
+10,Kochi,Kerala,South,Tier-2,"Tropical wet: warm year-round, very heavy south-west monsoon",0.35,0.9,0.1,1.4,Simulated: Onam is the dominant festival; strong Christmas; coconut-oil/spice preference
