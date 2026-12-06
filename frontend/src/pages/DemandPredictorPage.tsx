@@ -185,9 +185,10 @@ export function DemandPredictorPage({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (health?.latest_data_date && targetDate <= health.latest_data_date) {
+    // Dates up to the latest observed day are backtests (the actual value is shown); the day after is the real forecast.
+    if (health?.latest_data_date && targetDate > addDays(health.latest_data_date, 1)) {
       setValidationError(
-        `Forecast date must be after latest historical observation (${health.latest_data_date}).`
+        `Forecasts are available up to ${addDays(health.latest_data_date, 1)} (one day after the last observed date).`
       );
       return;
     }
@@ -319,6 +320,7 @@ export function DemandPredictorPage({
                 type="date"
                 aria-label="Forecast target date"
                 value={targetDate}
+                max={health?.latest_data_date ? addDays(health.latest_data_date, 1) : undefined}
                 onChange={(e) => setTargetDate(e.target.value)}
                 className="flex-1 rounded-md border border-slate-300 bg-white px-2.5 py-2 font-mono text-sm text-slate-900 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
