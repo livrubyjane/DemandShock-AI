@@ -148,18 +148,39 @@ def add_history_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------- main ---
-def _append_future_rows(sales: pd.DataFrame, extra_days: int) -> pd.DataFrame:
+def _sale_dates(events: pd.DataFrame) -> set:
+    """All dates covered by a planned sale event (events.csv, known in advance)."""
+    ev = events[events["event_category"] == "sale_event"]
+    out = set()
+    for s, e in zip(ev["start_date"], ev["end_date"]):
+        out.update(pd.date_range(s, e))
+    return out
+
+
+def _append_future_rows(sales: pd.DataFrame, extra_days: int, sale_dates: set | None = None) -> pd.DataFrame:
     """Append placeholder rows for the `extra_days` days after the last observed date of every series.
 
-    units_sold is NaN (unknown); selling_price / discount_pct are CARRIED FORWARD from the last observed day
-    (assumption: no new promo plan is known). Placeholder outcome columns are never used as features: every
-    outcome feature of a row is shifted, so a placeholder can only influence rows after it.
+    units_sold is NaN (unknown). Price/discount are CARRIED FORWARD (assumption: no new promo plan is known):
+    from the last observed day, or, when the future day is NOT in a planned sale, from the series' last
+    NON-sale day (so a sale that has just ended does not leak its discount into a no-sale day).
+    Placeholder outcome columns are never used as features: every outcome feature of a row is shifted,
+    so a placeholder can only influence rows after it.
     """
     parts = [sales]
     last = sales.groupby(SERIES, sort=False).tail(1)
+    last_nosale = None
+    if sale_dates:
+        ns = sales[~sales["date"].isin(sale_dates)]
+        last_nosale = ns.groupby(SERIES, sort=False).tail(1).set_index(SERIES)[["selling_price", "discount_pct"]]
     for k in range(1, extra_days + 1):
         n = last.copy()
         n["date"] = n["date"] + pd.Timedelta(days=k)
+        if last_nosale is not None:
+            idx = pd.MultiIndex.from_frame(n[SERIES])
+            no_sale_day = ~n["date"].isin(sale_dates)
+            for c in ("selling_price", "discount_pct"):
+                repl = last_nosale[c].reindex(idx).values
+                n[c] = np.where(no_sale_day.values & ~np.isnan(repl), repl, n[c].values)
         n["units_sold"] = np.nan
         n["inventory_available"] = np.nan
         n["is_stockout"] = False
@@ -187,7 +208,7 @@ def build_feature_table(sales: pd.DataFrame, products: pd.DataFrame, cities: pd.
     labels = sales[KEYS + ["units_sold", "demand_units", "is_stockout", "is_demand_shock",
                            "shock_type", "shock_event_id"]].copy()
     if extra_days:
-        sales = _append_future_rows(sales, extra_days)
+        sales = _append_future_rows(sales, extra_days, _sale_dates(events))
 
     df = sales[KEYS + [TARGET, "selling_price", "discount_pct", "inventory_available", "is_stockout"]].copy()
     df = add_history_features(df)

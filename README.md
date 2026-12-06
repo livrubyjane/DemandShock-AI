@@ -153,7 +153,7 @@ docs/        requirements, design notes, API contract, implementation log
 
 - **All data is simulated.** Results say nothing about real retail.
 - **One day ahead only.** There is no multi-day forecast.
-- **Price and discount for the forecast day are assumed known in advance.** For 2025-12-31 they are carried forward from the last day.
+- **Price and discount for the forecast day are assumed known in advance.** For 2025-12-31 they are carried forward from the last day, or from the last non-sale day when no sale is planned (the Year-End Sale ends on 2025-12-30).
 - **Sales are capped by stock.** Stockout days are under-predicted (WAPE 73% on those days).
 - **Shock detection is weak at row level**, as described above.
 - **SHAP explains the model, not real causes.** What-if results are model scenarios.
