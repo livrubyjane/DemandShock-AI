@@ -25,7 +25,7 @@ The dataset is **simulated**: 500 products across 5 domains, 10 Indian cities, 7
 
 ## Quick start
 
-Needs Python 3.12+ and Node.js. Run the commands from the project folder, with the virtual environment active (the prompt shows `(.venv)`). Copy each command without any `#` comment after it. On a Mac, XGBoost also needs OpenMP: run `brew install libomp` once before training. The raw data must be in `data/raw/` (`sales_daily.parquet`, `products.csv`, `cities.csv`, `events.csv`, `simulation_config.json`).
+Needs Python 3.12+ and Node.js. Run the commands from the project folder, with the virtual environment active (the prompt shows `(.venv)`). Copy each command without any `#` comment after it. On a Mac, XGBoost also needs OpenMP: run `brew install libomp` once before training. The raw simulated dataset is included in `data/raw/` (`sales_daily.parquet`, `products.csv`, `cities.csv`, `events.csv`, `simulation_config.json`).
 
 ```bash
 python3 -m venv .venv
