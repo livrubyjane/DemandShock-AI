@@ -25,7 +25,7 @@ export const DEMO_LATEST_DATA_DATE = '2025-12-30';
 export const DEMO_DEFAULT_TARGET_DATE = '2025-12-31';
 export const DEMO_MODEL_VERSION = 'xgb-demandshock-v1 (DEMO mock values)';
 export const DEMO_THRESHOLD_RULE =
-  'DEMO: HIGH: |dev| >= 30%; MODERATE: 15% <= |dev| < 30%; NORMAL otherwise, vs structural baseline';
+  'DEMO: a forecast 15% or more away from normal is flagged as moderate, and 30% or more as high.';
 
 export const DEMO_HEALTH: HealthResponse = {
   status: 'ok',
@@ -173,7 +173,7 @@ export function buildDemoExplain(itemId: string, storeId: string, targetDate: st
     prediction: pred.predicted_units,
     features,
     explanation_note:
-      'DEMO MODE: illustrative values, not computed from the model. SHAP attributes model output; it does not establish causality.',
+      'DEMO MODE: example values, not computed from the model. They explain the model, not what really causes sales (not a causal explanation).',
   };
 }
 

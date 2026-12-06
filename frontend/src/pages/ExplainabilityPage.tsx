@@ -1,3 +1,5 @@
+import { featureLabel, directionText } from '../utils/featureLabels';
+import { ScoreTooltip } from '../components/ui/ScoreTooltip';
 import { ArrowRight, RefreshCw } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -93,7 +95,7 @@ export function ExplainabilityPage({
         setError(
           err instanceof Error
             ? err.message
-            : 'Unable to fetch SHAP feature explanations.'
+            : 'Unable to load the explanation for this forecast.'
         );
       } finally {
         setLoading(false);
@@ -150,10 +152,10 @@ export function ExplainabilityPage({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-            SHAP Prediction Explainability
+            Why this forecast?
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Local additive feature contributions and global importance across the demand forecasting model.
+            See which factors pushed this forecast up or down, and which factors matter most overall.
           </p>
         </div>
 
@@ -169,7 +171,7 @@ export function ExplainabilityPage({
 
       <DemoNotice
         mode={dataMode}
-        contextNote="All SHAP attributions shown in demo mode are illustrative."
+        contextNote="The explanations shown in demo mode are made-up examples."
         onSwitchToDemo={onSwitchToDemo}
       />
 
@@ -262,13 +264,13 @@ export function ExplainabilityPage({
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <MetricCard
-              label="Model Base Value E[f(X)]"
+              label="Typical day"
               value={formatUnits(explain.base_value, 2)}
               unit="units / day"
-              detail="Expected value before instance features"
+              detail="The average forecast before looking at this product"
             />
             <MetricCard
-              label="Net Feature Attribution"
+              label="Total change"
               value={formatSignedUnits(explain.prediction - explain.base_value, 2)}
               unit="units / day"
               tone={
@@ -276,10 +278,10 @@ export function ExplainabilityPage({
                   ? 'positive'
                   : 'danger'
               }
-              detail="Sum of local SHAP contributions"
+              detail="How far today's factors move the forecast from a typical day"
             />
             <MetricCard
-              label="Final Model Output f(x)"
+              label="Forecast"
               value={formatUnits(explain.prediction, 2)}
               unit="units / day"
               detail={`${itemId} · ${storeId} · ${targetDate}`}
@@ -289,14 +291,14 @@ export function ExplainabilityPage({
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             {/* Local Waterfall-Style Contribution Chart */}
             <ChartCard
-              title="Local SHAP Waterfall Contributions"
-              subtitle={`Cumulative shift from base value (${formatUnits(explain.base_value, 2)}) to prediction (${formatUnits(explain.prediction, 2)} units/day)`}
+              title="How each factor changes the forecast"
+              subtitle={`Starts at a typical day (${formatUnits(explain.base_value, 2)}) and ends at the forecast (${formatUnits(explain.prediction, 2)} units/day)`}
               footer={explain.explanation_note}
             >
               {waterfallRows.length === 0 ? (
                 <EmptyState
-                  title="No local feature attributions"
-                  description="The backend did not return SHAP feature entries for this prediction."
+                  title="No explanation available"
+                  description="The backend did not return any factors for this forecast."
                 />
               ) : (
                 <div className="h-80 w-full">
@@ -304,7 +306,7 @@ export function ExplainabilityPage({
                     <BarChart
                       layout="vertical"
                       data={waterfallRows}
-                      margin={{ top: 8, right: 24, left: 28, bottom: 8 }}
+                      margin={{ top: 8, right: 24, left: 8, bottom: 8 }}
                     >
                       <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
                       <XAxis
@@ -322,7 +324,8 @@ export function ExplainabilityPage({
                         type="category"
                         dataKey="feature"
                         interval={0}
-                        width={132}
+                        tickFormatter={featureLabel}
+                        width={170}
                         tick={{ fontSize: 11, fill: '#64748b' }}
                       />
                       <ReferenceLine
@@ -331,23 +334,21 @@ export function ExplainabilityPage({
                         strokeDasharray="3 3"
                       />
                       <Tooltip
-                        formatter={(_val, _name, item) => {
-                          const p = item?.payload as WaterfallRow | undefined;
-                          if (!p) return ['', ''];
-                          return [
-                            `${formatSignedUnits(p.shap_value, 2)} units/day (val=${p.value ?? 'n/a'})`,
-                            'SHAP contribution',
-                          ];
+                        content={(tp) => {
+                          const row = (tp.payload as unknown as Array<{ payload?: WaterfallRow }> | undefined)?.find(
+                            (x) => x.payload
+                          )?.payload;
+                          if (!row) return null;
+                          return (
+                            <ScoreTooltip
+                              active={tp.active}
+                              title={featureLabel(row.feature)}
+                              score={`${formatSignedUnits(row.shap_value, 2)} units/day`}
+                              line={`${directionText(row.shap_value)}${row.value !== null ? ` (value: ${row.value})` : ''}`}
+                              positive={row.shap_value >= 0}
+                            />
+                          );
                         }}
-                        contentStyle={{
-                          backgroundColor: '#0f172a',
-                          border: '1px solid #334155',
-                          borderRadius: '6px',
-                          color: '#f8fafc',
-                          fontSize: '12px',
-                        }}
-                        labelStyle={{ color: '#f8fafc' }}
-                        itemStyle={{ color: '#f8fafc' }}
                       />
                       <Bar dataKey="offset" stackId="wf" fill="transparent" isAnimationActive={false} tooltipType="none" />
                       <Bar dataKey="magnitude" stackId="wf" radius={[3, 3, 3, 3]}>
@@ -366,18 +367,18 @@ export function ExplainabilityPage({
 
             {/* Global Feature Importance */}
             <ChartCard
-              title="Global Feature Importance (Mean |SHAP|)"
+              title="What drives demand overall"
               subtitle={
                 dataMode === 'demo'
-                  ? 'Illustrative mean absolute SHAP magnitude across demo catalog (units / day)'
-                  : 'Mean absolute SHAP over a 4,000-row validation sample, computed from the trained model (units / day)'
+                  ? 'Made-up example values (units / day)'
+                  : 'Average effect of each factor on forecasts, from a sample of 4,000 days (units / day)'
               }
-              footer="Higher values indicate stronger average influence on model predictions across items."
+              footer="Longer bars mean the factor changes forecasts more."
             >
               {globalImportance.length === 0 ? (
                 <EmptyState
                   title="No global summary available"
-                  description="Global importance aggregates local SHAP magnitudes from available alerts."
+                  description="There is no overall summary to show yet."
                 />
               ) : (
                 <div className="h-80 w-full">
@@ -385,14 +386,14 @@ export function ExplainabilityPage({
                     <BarChart
                       layout="vertical"
                       data={globalImportance}
-                      margin={{ top: 8, right: 24, left: 28, bottom: 8 }}
+                      margin={{ top: 8, right: 24, left: 8, bottom: 8 }}
                     >
                       <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
                       <XAxis
                         type="number"
                         tick={{ fontSize: 11, fill: '#64748b' }}
                         label={{
-                          value: 'Mean |SHAP| (units/day)',
+                          value: 'Average effect (units/day)',
                           position: 'insideBottom',
                           offset: -4,
                           style: { fontSize: 11, fill: '#64748b' },
@@ -402,24 +403,29 @@ export function ExplainabilityPage({
                         type="category"
                         dataKey="feature"
                         interval={0}
-                        width={132}
+                        tickFormatter={featureLabel}
+                        width={170}
                         tick={{ fontSize: 11, fill: '#64748b' }}
                       />
                       <Tooltip
-                        formatter={(val) => [`${Number(val).toFixed(2)} units/day`, 'Mean |SHAP|']}
-                        contentStyle={{
-                          backgroundColor: '#0f172a',
-                          border: '1px solid #334155',
-                          borderRadius: '6px',
-                          color: '#f8fafc',
-                          fontSize: '12px',
+                        content={(tp) => {
+                          const row = (tp.payload as unknown as Array<{ payload?: { feature: string; mean_abs_shap: number } }> | undefined)?.find(
+                            (x) => x.payload
+                          )?.payload;
+                          if (!row) return null;
+                          return (
+                            <ScoreTooltip
+                              active={tp.active}
+                              title={featureLabel(row.feature)}
+                              score={`${row.mean_abs_shap.toFixed(2)} units/day`}
+                              line="On average, this factor moves a forecast by this much."
+                            />
+                          );
                         }}
-                        labelStyle={{ color: '#f8fafc' }}
-                        itemStyle={{ color: '#f8fafc' }}
                       />
                       <Bar
                         dataKey="mean_abs_shap"
-                        name="Mean |SHAP|"
+                        name="Average effect"
                         fill="#0f766e"
                         radius={[0, 4, 4, 0]}
                       />
@@ -434,16 +440,16 @@ export function ExplainabilityPage({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                Directional Attribution Summary
+                Main reasons
               </h2>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Non-causal breakdown of features pushing the prediction above or below base value.
+                What pushed this forecast up or down the most.
               </p>
 
               <div className="mt-4 space-y-4 text-xs">
                 <div>
                   <p className="font-semibold text-blue-700 dark:text-blue-400">
-                    Upward Contributors (+)
+                    Pushing the forecast up
                   </p>
                   {summaryInsights.positives.length === 0 ? (
                     <p className="mt-1 text-slate-500">None for this instance.</p>
@@ -454,11 +460,11 @@ export function ExplainabilityPage({
                           key={f.feature}
                           className="flex items-center justify-between border-b border-slate-100 pb-1 dark:border-slate-800"
                         >
-                          <span className="font-mono text-slate-700 dark:text-slate-300">
-                            {f.feature}{f.value !== null ? ` (${f.value})` : ''}
+                          <span className="text-slate-700 dark:text-slate-300">
+                            {featureLabel(f.feature)}{f.value !== null ? ` (${f.value})` : ''}
                           </span>
                           <span className="font-mono font-semibold tabular-nums text-blue-700 dark:text-blue-400">
-                            {formatSignedUnits(f.shap_value, 2)} u/d
+                            {formatSignedUnits(f.shap_value, 2)} units/day
                           </span>
                         </li>
                       ))}
@@ -468,7 +474,7 @@ export function ExplainabilityPage({
 
                 <div>
                   <p className="font-semibold text-rose-700 dark:text-rose-400">
-                    Downward Contributors (-)
+                    Pulling the forecast down
                   </p>
                   {summaryInsights.negatives.length === 0 ? (
                     <p className="mt-1 text-slate-500">None for this instance.</p>
@@ -479,11 +485,11 @@ export function ExplainabilityPage({
                           key={f.feature}
                           className="flex items-center justify-between border-b border-slate-100 pb-1 dark:border-slate-800"
                         >
-                          <span className="font-mono text-slate-700 dark:text-slate-300">
-                            {f.feature}{f.value !== null ? ` (${f.value})` : ''}
+                          <span className="text-slate-700 dark:text-slate-300">
+                            {featureLabel(f.feature)}{f.value !== null ? ` (${f.value})` : ''}
                           </span>
                           <span className="font-mono font-semibold tabular-nums text-rose-700 dark:text-rose-400">
-                            {formatSignedUnits(f.shap_value, 2)} u/d
+                            {formatSignedUnits(f.shap_value, 2)} units/day
                           </span>
                         </li>
                       ))}
@@ -495,30 +501,30 @@ export function ExplainabilityPage({
 
             <div className="lg:col-span-2">
               <ChartCard
-                title="Feature Attribution Table"
-                subtitle="Exact feature inputs and additive SHAP contributions (units / day)"
+                title="Factor breakdown"
+                subtitle="Each factor, its value, and how much it moves the forecast (units / day)"
               >
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
                       <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                        <th className="py-2 pr-4 font-medium">Feature</th>
+                        <th className="py-2 pr-4 font-medium">Factor</th>
                         <th className="py-2 pr-4 text-right font-medium">
-                          Observed Value
+                          Value
                         </th>
                         <th className="py-2 pr-4 text-right font-medium">
-                          SHAP Value (u/d)
+                          Effect (units/day)
                         </th>
                         <th className="py-2 text-right font-medium">
-                          Cumulative Output
+                          Running total
                         </th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {waterfallRows.map((row) => (
                         <tr key={row.feature}>
-                          <td className="py-2 pr-4 font-mono text-slate-800 dark:text-slate-200">
-                            {row.feature}
+                          <td className="py-2 pr-4 text-slate-800 dark:text-slate-200">
+                            {featureLabel(row.feature)}
                           </td>
                           <td className="py-2 pr-4 text-right font-mono tabular-nums text-slate-600 dark:text-slate-400">
                             {row.value ?? '—'}

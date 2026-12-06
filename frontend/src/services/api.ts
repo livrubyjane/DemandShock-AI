@@ -160,7 +160,7 @@ class DemandShockApiService {
   ): Promise<ApiResult<ExplainResponse>> {
     if (!payload.item_id || !payload.store_id || !payload.target_date) {
       throw new ApiServiceError(
-        'Product, store, and target date are required for SHAP explanation.',
+        'Product, store, and target date are required to explain a forecast.',
         422
       );
     }

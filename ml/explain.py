@@ -16,9 +16,8 @@ import shap
 import xgboost
 from .config import PROCESSED, MODELS
 
-NOTE = ("SHAP attributes model output; it does not establish causality. Values are computed in log space "
-        "(Poisson model: prediction = base x product of feature multipliers); unit contributions rescale the log "
-        "values by one positive factor so that base + contributions = prediction.")
+NOTE = ("Each score shows how much a factor pushed this forecast above or below a typical day. They explain what "
+        "the model learned, not what really causes sales (this is not a causal explanation).")
 
 
 class ShapExplainer:

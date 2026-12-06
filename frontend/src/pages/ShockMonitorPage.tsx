@@ -1,3 +1,4 @@
+import { featureLabel } from '../utils/featureLabels';
 import {
   ArrowDownUp,
   BarChart3,
@@ -380,7 +381,7 @@ export function ShockMonitorPage({
 
       <ChartCard
         title="Item-Store Forecast Alerts"
-        subtitle={`Showing ${filteredRows.length} of ${alerts.length} series · Click any row for full forecast and SHAP details`}
+        subtitle={`Showing ${filteredRows.length} of ${alerts.length} series · Click any row for the full forecast and what drove it`}
         actions={
           <button
             type="button"
@@ -575,7 +576,7 @@ export function ShockMonitorPage({
                   <div className="text-xs text-slate-500 dark:text-slate-400">
                     <p>
                       <strong className="text-slate-700 dark:text-slate-300">
-                        Threshold Rule:
+                        How flags work:
                       </strong>{' '}
                       {detailPred.threshold_rule}
                     </p>
@@ -590,11 +591,11 @@ export function ShockMonitorPage({
                   {detailExplain ? (
                     <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
                       <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                        Top SHAP Feature Drivers
+                        Biggest drivers
                       </h3>
                       <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        Base: {formatUnits(detailExplain.base_value, 2)} u/d → Output:{' '}
-                        {formatUnits(detailExplain.prediction, 2)} u/d
+                        Typical day: {formatUnits(detailExplain.base_value, 2)} → Forecast:{' '}
+                        {formatUnits(detailExplain.prediction, 2)} units/day
                       </p>
                       <ul className="mt-3 space-y-2 text-xs">
                         {detailExplain.features.slice(0, 5).map((f) => (
@@ -603,7 +604,7 @@ export function ShockMonitorPage({
                             className="flex items-center justify-between border-b border-slate-100 pb-1.5 dark:border-slate-800"
                           >
                             <span className="font-mono text-slate-700 dark:text-slate-300">
-                              {f.feature} = {f.value}
+                              {featureLabel(f.feature)}{f.value !== null ? ` (${f.value})` : ''}
                             </span>
                             <span
                               className={`font-mono font-semibold tabular-nums ${
@@ -612,7 +613,7 @@ export function ShockMonitorPage({
                                   : 'text-rose-700 dark:text-rose-400'
                               }`}
                             >
-                              {formatSignedUnits(f.shap_value, 2)} u/d
+                              {formatSignedUnits(f.shap_value, 2)} units/day
                             </span>
                           </li>
                         ))}

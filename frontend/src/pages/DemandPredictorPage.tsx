@@ -241,7 +241,7 @@ export function DemandPredictorPage({
             className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
           >
             <BrainCircuit className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-            Inspect SHAP Explanation
+            Explain this forecast
           </button>
         ) : null}
       </div>
@@ -387,14 +387,14 @@ export function DemandPredictorPage({
               label="Shock Classification"
               value=""
               rightSlot={<ShockBadge label={prediction.shock_label} />}
-              detail={prediction.threshold_rule}
+              detail="Flags days that are far above or below normal."
             />
           </div>
 
           <ChartCard
             title="Historical Sales vs. Forecast Target"
             subtitle={`${selectedProduct?.label ?? prediction.item_id} (${prediction.item_id}) at ${prediction.store_id} — Units / day`}
-            footer={`Model version: ${prediction.model_version} · Rule: ${prediction.threshold_rule}`}
+            footer={`How flags work: ${prediction.threshold_rule}`}
           >
             {chartData.length === 0 ? (
               <EmptyState

@@ -1,4 +1,4 @@
-import { AlertTriangle, Lock, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import {
   Bar,
@@ -207,22 +207,6 @@ export function WhatIfSimulationPage({
         </p>
       </div>
 
-      {/* Mandatory non-causal disclosure */}
-      <div
-        role="alert"
-        className="flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200"
-      >
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden="true" />
-        <div>
-          <p className="font-semibold">
-            Model-based scenario; not a causal estimate.
-          </p>
-          <p className="mt-0.5 leading-relaxed">
-            Shows what the model predicts if the inputs change. It does not prove a discount would cause that change.
-          </p>
-        </div>
-      </div>
-
       <DemoNotice mode={dataMode} onSwitchToDemo={onSwitchToDemo} />
 
       {/* Target Selector */}
@@ -424,34 +408,6 @@ export function WhatIfSimulationPage({
                     </div>
                   );
                 })}
-              </div>
-
-              {/* Disabled Unsupported Features */}
-              <div className="mt-6 border-t border-slate-200 pt-4 dark:border-slate-800">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Unsupported Features (Disabled)</span>
-                </div>
-                <div className="mt-3 space-y-3">
-                  {result.unsupported_features.map((uf) => (
-                    <div
-                      key={uf.key}
-                      className="rounded-md border border-slate-200 bg-slate-50 p-3 opacity-75 dark:border-slate-800 dark:bg-slate-950"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
-                          {uf.label}
-                        </span>
-                        <span className="font-mono text-[11px] text-slate-500">
-                          Disabled
-                        </span>
-                      </div>
-                      <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-                        {uf.reason}
-                      </p>
-                    </div>
-                  ))}
-                </div>
               </div>
             </section>
           </div>

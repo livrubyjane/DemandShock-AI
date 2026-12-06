@@ -32,7 +32,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     id: 'explainability',
     label: 'Explainability',
-    description: 'Global & local SHAP feature attributions',
+    description: 'Why each forecast came out the way it did',
   },
   {
     id: 'monitor',

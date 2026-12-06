@@ -22,7 +22,7 @@ export function DemoNotice({
         <div className="flex items-center gap-2">
           <Info className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" aria-hidden="true" />
           <span>
-            <strong>Sample / Demo Data:</strong> Displayed forecasts, alerts, and SHAP values are illustrative mock responses matching the FastAPI contract.
+            <strong>Sample / Demo Data:</strong> Displayed forecasts, alerts and explanations are made-up examples matching the FastAPI contract.
             {contextNote ? ` ${contextNote}` : ''}
           </span>
         </div>

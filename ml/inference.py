@@ -279,7 +279,6 @@ class DemandService:
                     {"key": "festival_timing", "label": "Festival calendar", "reason": "Fixed calendar input; not a decision variable."},
                     {"key": "lag_features", "label": "Recent sales history", "reason": "Observed history cannot be changed."},
                     {"key": "inventory", "label": "Inventory / stock", "reason": "Lagged context; the model does not simulate replenishment."}],
-                "scenario_note": ("MODEL SCENARIO, NOT A CAUSAL ESTIMATE. It re-runs the trained forecasting model with the "
-                                  "edited inputs (other features unchanged) and reflects patterns learned from SIMULATED data. "
-                                  "It does not prove that changing a discount would cause this change in sales."),
+                "scenario_note": ("This is what the model predicts with your changes. It is not a causal estimate: it uses patterns "
+                                  "learned from simulated data and does not prove that a discount would cause this change in sales."),
                 "scenario_price": new_price, "simulated_data": True}

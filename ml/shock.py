@@ -46,11 +46,11 @@ class ShockThresholds:
 
     def rule_text(self) -> str:
         hi = 1 + self.dev_high_pct / 100
-        return (f"Needs baseline >= {self.min_baseline:g} units. MODERATE: |z| >= {self.z_moderate:g} and "
-                f"|dev| >= {self.dev_moderate_pct:g}%; HIGH: moderate signal and forecast >= {hi:g}x baseline "
-                f"(spike) or <= {1 / hi:g}x baseline (drop); else NORMAL. Drops are ignored when stock cover < "
-                f"{self.stock_cover_min:g} days (likely supply-constrained). dev = (forecast - baseline)/baseline vs the "
-                f"structural baseline model; z uses NB noise sd = sqrt(b + b^2/{NB_R:g}).")
+        return (f"A forecast is flagged when it is at least {self.dev_moderate_pct:g}% away from the normal level for "
+                f"that product and city, and the gap is too big to be random noise. It is marked HIGH when the forecast "
+                f"is at least {hi:g}x normal (spike) or at most {1 / hi:g}x normal (drop). Products that normally sell "
+                f"fewer than {self.min_baseline:g} units a day are skipped. Drops are ignored when stock covers less than "
+                f"{self.stock_cover_min:g} days, because that is more likely a supply problem than a fall in demand.")
 
 
 def deviation(forecast, baseline):
