@@ -36,6 +36,7 @@ class MetadataResponse(BaseModel):
     max_target_date: Optional[str] = None
     data_is_simulated: bool = True
     disclosure: Optional[str] = None
+    accuracy: Optional[dict] = None
 
 
 class PredictRequest(BaseModel):
@@ -49,6 +50,8 @@ class PredictResponse(BaseModel):
     store_id: str
     target_date: str
     predicted_units: float
+    lower_units: Optional[float] = None
+    upper_units: Optional[float] = None
     baseline_units: float
     deviation_units: float
     deviation_pct: float
@@ -128,11 +131,29 @@ class HistoryPoint(BaseModel):
     date: str
     actual_units: Optional[float] = None
     predicted_units: Optional[float] = None
+    lower_units: Optional[float] = None
+    upper_units: Optional[float] = None
     data_split: Optional[str] = None
 
 
 class HistoryResponse(BaseModel):
     points: list[HistoryPoint]
+    simulated_data: bool = True
+    note: Optional[str] = None
+
+
+class AggregatePoint(BaseModel):
+    date: str
+    actual_units: Optional[float] = None
+    predicted_units: Optional[float] = None
+    data_split: Optional[str] = None
+
+
+class AggregateResponse(BaseModel):
+    points: list[AggregatePoint]
+    scope: str
+    series_count: int
+    wape_pct: Optional[float] = None
     simulated_data: bool = True
     note: Optional[str] = None
 

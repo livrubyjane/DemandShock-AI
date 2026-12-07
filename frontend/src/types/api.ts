@@ -25,6 +25,21 @@ export interface StoreMetadata {
   city_name?: string;
 }
 
+export interface AccuracySummary {
+  period: string;
+  range_coverage_pct: number;
+  range_target_pct: number;
+  wape_pct: {
+    product_city_day: number;
+    product_city_week: number;
+    city_category_day: number;
+    city_day: number;
+    network_day: number;
+  };
+  mae_improvement_vs_naive_pct: number;
+  note?: string;
+}
+
 export interface MetadataResponse {
   products: ProductMetadata[];
   stores: StoreMetadata[];
@@ -34,6 +49,7 @@ export interface MetadataResponse {
   max_target_date?: string;
   data_is_simulated?: boolean;
   disclosure?: string;
+  accuracy?: AccuracySummary | null;
 }
 
 export interface PredictRequest {
@@ -47,6 +63,8 @@ export interface PredictResponse {
   store_id: string;
   target_date: string;
   predicted_units: number;
+  lower_units?: number | null;
+  upper_units?: number | null;
   baseline_units: number;
   deviation_units: number;
   deviation_pct: number;
@@ -140,10 +158,33 @@ export interface HistoryQuery {
   end_date: string;
 }
 
+export interface AggregateQuery {
+  store_id?: string;
+  domain?: string;
+  start_date?: string;
+  end_date?: string;
+}
+
+export interface AggregateResponse {
+  points: Array<{
+    date: string;
+    actual_units: number | null;
+    predicted_units: number | null;
+    data_split?: string | null;
+  }>;
+  scope: string;
+  series_count: number;
+  wape_pct?: number | null;
+  simulated_data?: boolean;
+  note?: string | null;
+}
+
 export interface HistoryPoint {
   date: string;
   actual_units: number | null;
   predicted_units: number | null;
+  lower_units?: number | null;
+  upper_units?: number | null;
   data_split?: string | null;
 }
 

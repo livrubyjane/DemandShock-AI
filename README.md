@@ -6,10 +6,10 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-Poisson-EC6B23)
-![FastAPI](https://img.shields.io/badge/FastAPI-8%20endpoints-009688?logo=fastapi&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-9%20endpoints-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-frontend-3178C6?logo=typescript&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-25%20passing-2E8B57)
+![Tests](https://img.shields.io/badge/tests-27%20passing-2E8B57)
 
 Forecast · Demand shocks · SHAP explanations · Backtests · What-if
 
@@ -52,6 +52,7 @@ python3 -m ml.build_dataset
 python3 -m ml.train
 python3 -m ml.train_shock
 python3 -m ml.explain
+python3 -m ml.intervals
 ```
 
 Run the tests, then start the API:
@@ -78,13 +79,17 @@ Then open http://localhost:3000. The dashboard starts in **FastAPI Live** mode a
 
 **Shock detection** A second model learns what is normal for a product-city on a given date (level, calendar, festivals, sales). The forecast is compared with that baseline and labelled `NORMAL`, `MODERATE_SPIKE`, `HIGH_SPIKE`, `MODERATE_DROP` or `HIGH_DROP`. The rule is printed with every prediction. Drops are ignored when stock is almost out, because those are supply problems, not demand shocks.
 
+**Totals view** The Overview adds up forecast and actual sales over all products, or for one city and/or product type, so you can see how the model does on totals (about 1.6% average daily error over December for the whole network).
+
+**Forecast range** Every forecast comes with a likely range (for example, 116 to 216 units) shown as a band on the chart. The range is measured on validation data, and on the held-out test period about 80% of real days land inside it.
+
 **Explainability** SHAP values for any prediction, plus global feature importance. The values add up exactly to the prediction, and each response says they explain the model, not causes.
 
 **Dashboard** Six pages: Overview, Demand Predictor, Explainability, Shock Monitor, Historical Analysis and What-if Simulation. Filters, CSV export, and clear labels for backtests versus real forecasts.
 
 **What-if** Re-runs the model with a different discount or sale-event flag. It is labelled as a model scenario, not a causal estimate.
 
-**API** Eight FastAPI endpoints with validated inputs and clear error messages: `/health`, `/metadata`, `/predict`, `/explain`, `/explain/global`, `/alerts`, `/history`, `/what-if`. The model loads once at startup and nothing is trained per request.
+**API** Nine FastAPI endpoints with validated inputs and clear error messages: `/health`, `/metadata`, `/predict`, `/explain`, `/explain/global`, `/alerts`, `/history`, `/aggregate`, `/what-if`. The model loads once at startup and nothing is trained per request.
 
 ## How it works
 
@@ -110,6 +115,18 @@ Forecast on the test period (Oct–Dec 2025, 454,992 rows):
 | Poisson regression | 7.10 | 17.41 | 27.4% |
 | **XGBoost** | **6.74** | **16.98** | **26.0%** |
 
+Forecast accuracy at different zoom levels, on the test period. Single days are noisy because the simulated demand is noisy; the error shrinks when forecasts are added up.
+
+| What is being forecast | Error (WAPE) |
+|---|---|
+| One product, one city, one day | 26.0% |
+| One product, one city, one week | 11.4% |
+| One city and category, one day | 4.6% |
+| One city, one day | 3.6% |
+| Whole network, one day | 2.9% |
+
+Even a model that knew the true average demand exactly would be off by about 23% per product-city-day because of the simulated noise, so 26% is close to the limit. The model makes 40% fewer errors than repeating last week's sales (MAE 6.74 vs 11.25).
+
 Shock detection on the test period, against the shocks injected into the simulated data:
 
 | Measure | Result |
@@ -132,7 +149,7 @@ python3 -m pytest tests -q
 |---|---|
 | Data leakage and splits | 6 |
 | Shock rule | 6 |
-| API (validation, errors, SHAP additivity, alerts, history, what-if) | 13 |
+| API (validation, errors, SHAP additivity, alerts, history, what-if, ranges, totals) | 15 |
 
 The frontend was also checked in a browser against the live API: all six pages, every request returning 200.
 

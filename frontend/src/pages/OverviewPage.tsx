@@ -12,6 +12,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { AccuracyPanel } from '../components/ui/AccuracyPanel';
 import { ChartCard } from '../components/ui/ChartCard';
 import { DemoNotice } from '../components/ui/DemoNotice';
 import { MetricCard } from '../components/ui/MetricCard';
@@ -22,6 +23,7 @@ import type {
   AlertItem,
   AlertsResponse,
   ApiDataMode,
+  AggregateResponse,
   HealthResponse,
   HistoryPoint,
   MetadataResponse,
@@ -62,6 +64,10 @@ export function OverviewPage({
   >([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // Live-mode "total demand" chart: all products summed, optionally for one city and/or product domain.
+  const [aggStore, setAggStore] = useState('');
+  const [aggDomain, setAggDomain] = useState('');
+  const [agg, setAgg] = useState<AggregateResponse | null>(null);
 
   const loadOverview = useCallback(async () => {
     setLoading(true);
@@ -154,6 +160,37 @@ export function OverviewPage({
   useEffect(() => {
     void loadOverview();
   }, [loadOverview, dataMode]);
+
+  useEffect(() => {
+    if (dataMode !== 'live' || !health) return;
+    let active = true;
+    const end = addDays(health.latest_data_date, 1);
+    apiService
+      .getAggregate({
+        store_id: aggStore || undefined,
+        domain: aggDomain || undefined,
+        start_date: addDays(health.latest_data_date, -29),
+        end_date: end,
+      })
+      .then((res) => {
+        if (active) setAgg(res.data);
+      })
+      .catch(() => {
+        if (active) setAgg(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [dataMode, health, aggStore, aggDomain]);
+
+  const domains = useMemo(
+    () => Array.from(new Set((metadata?.products ?? []).map((p) => p.domain).filter(Boolean))) as string[],
+    [metadata]
+  );
+  const chartSeries =
+    dataMode === 'live' && agg
+      ? agg.points.map((p) => ({ date: p.date, actual: p.actual_units, predicted: p.predicted_units }))
+      : trendSeries;
 
   const productMap = useMemo(() => {
     return new Map(
@@ -282,17 +319,53 @@ export function OverviewPage({
       </div>
 
       {/* Charts Row */}
+      {metadata?.accuracy ? <AccuracyPanel accuracy={metadata.accuracy} /> : null}
+
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="xl:col-span-2">
           <ChartCard
-            title="Aggregate Demand Trend & Forecast Window"
-            subtitle={`Summed daily units across sample items in ${metadata?.stores[0]?.store_id ?? 'primary store'} (units / day)`}
-            footer="Observed historical sales end on the latest dataset date; dashed line indicates model predictions."
+            title="Total demand: forecast vs actual"
+            subtitle={
+              dataMode === 'live' && agg
+                ? `${agg.scope} · ${agg.series_count.toLocaleString()} series added up · average daily error ${agg.wape_pct ?? '–'}% (units / day)`
+                : `Summed daily units across a sample of items in ${metadata?.stores[0]?.label ?? 'the first store'} (units / day)`
+            }
+            footer="Blue is what really sold, the dashed line is the model. The last point is the forecast for the next day. Adding many products together cancels out day-to-day randomness, so totals are much more accurate than single products."
           >
+            {dataMode === 'live' ? (
+              <div className="mb-3 flex flex-wrap gap-2">
+                <select
+                  aria-label="Store"
+                  value={aggStore}
+                  onChange={(e) => setAggStore(e.target.value)}
+                  className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                >
+                  <option value="">All stores</option>
+                  {(metadata?.stores ?? []).map((s) => (
+                    <option key={s.store_id} value={s.store_id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  aria-label="Product domain"
+                  value={aggDomain}
+                  onChange={(e) => setAggDomain(e.target.value)}
+                  className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                >
+                  <option value="">All product types</option>
+                  {domains.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
             <div className="h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart
-                  data={trendSeries}
+                  data={chartSeries}
                   margin={{ top: 10, right: 16, left: 0, bottom: 8 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
@@ -303,6 +376,8 @@ export function OverviewPage({
                     axisLine={{ stroke: '#cbd5e1' }}
                   />
                   <YAxis
+                    domain={[(min: number) => Math.floor(min * 0.9), (max: number) => Math.ceil(max * 1.05)]}
+                    tickFormatter={(v: number) => (v >= 10000 ? `${Math.round(v / 1000)}k` : String(v))}
                     tick={{ fontSize: 11, fill: '#64748b' }}
                     axisLine={{ stroke: '#cbd5e1' }}
                     label={{

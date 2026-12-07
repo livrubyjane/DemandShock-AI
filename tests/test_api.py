@@ -95,3 +95,27 @@ def test_what_if_labelled_as_scenario(client):
     assert bad.status_code == 422
     assert client.post("/what-if", json={"item_id": "1", "store_id": "1", "target_date": "2025-12-31",
                                          "overrides": {"snap_day": 1}}).status_code == 422
+
+
+def test_forecast_range_and_accuracy(client):
+    r = client.post("/predict", json={"item_id": "1", "store_id": "1", "target_date": "2025-12-20"}).json()
+    assert r["lower_units"] is not None and r["upper_units"] is not None
+    assert 0 <= r["lower_units"] <= r["predicted_units"] <= r["upper_units"]
+    h = client.get("/history", params={"item_id": "1", "store_id": "1", "start_date": "2025-12-01", "end_date": "2025-12-10"}).json()
+    ok = [p for p in h["points"] if p["predicted_units"] is not None]
+    assert ok and all(p["lower_units"] <= p["predicted_units"] <= p["upper_units"] for p in ok)
+    acc = client.get("/metadata").json()["accuracy"]
+    assert 70 <= acc["range_coverage_pct"] <= 90
+    assert acc["wape_pct"]["network_day"] < acc["wape_pct"]["product_city_day"]
+
+
+def test_aggregate_totals(client):
+    r = client.get("/aggregate", params={"start_date": "2025-12-01", "end_date": "2025-12-30"})
+    assert r.status_code == 200
+    j = r.json()
+    assert j["series_count"] == 5000 and len(j["points"]) == 30 and j["wape_pct"] < 10
+    one = client.get("/aggregate", params={"store_id": "1", "domain": "Grocery & FMCG", "start_date": "2025-12-01", "end_date": "2025-12-30"}).json()
+    assert one["series_count"] < 5000 and "Grocery" in one["scope"]
+    assert client.get("/aggregate", params={"store_id": "99"}).status_code == 404
+    assert client.get("/aggregate", params={"domain": "Nope"}).status_code == 422
+    assert client.get("/aggregate", params={"start_date": "2025-01-01", "end_date": "2025-12-30"}).status_code == 422

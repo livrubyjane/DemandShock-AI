@@ -72,6 +72,12 @@ def history(request: Request, item_id: str, store_id: str, start_date: date, end
     return svc(request).history(item_id, store_id, start_date, end_date)
 
 
+@app.get("/aggregate", response_model=S.AggregateResponse)
+def aggregate(request: Request, store_id: Optional[str] = None, domain: Optional[str] = None,
+              start_date: Optional[date] = None, end_date: Optional[date] = None):
+    return svc(request).aggregate(store_id or None, domain or None, start_date, end_date)
+
+
 @app.post("/what-if", response_model=S.WhatIfResponse)
 def what_if(body: S.WhatIfRequest, request: Request):
     o = {k: v for k, v in body.overrides.model_dump().items() if v is not None}

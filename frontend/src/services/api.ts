@@ -9,6 +9,8 @@ import {
   GlobalImportanceResponse,
   HealthResponse,
   HistoryQuery,
+  AggregateQuery,
+  AggregateResponse,
   HistoryResponse,
   MetadataResponse,
   PredictRequest,
@@ -228,6 +230,17 @@ class DemandShockApiService {
     const data = await this.requestJson<HistoryResponse>(
       `/history?${params.toString()}`
     );
+    return { data, isDemo: false };
+  }
+
+  /** Live only: daily totals (forecast vs actual) summed over all products in scope. */
+  async getAggregate(query: AggregateQuery): Promise<ApiResult<AggregateResponse>> {
+    const params = new URLSearchParams();
+    if (query.store_id) params.set('store_id', query.store_id);
+    if (query.domain) params.set('domain', query.domain);
+    if (query.start_date) params.set('start_date', query.start_date);
+    if (query.end_date) params.set('end_date', query.end_date);
+    const data = await this.requestJson<AggregateResponse>(`/aggregate?${params.toString()}`);
     return { data, isDemo: false };
   }
 

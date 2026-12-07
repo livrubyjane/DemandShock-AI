@@ -1,6 +1,7 @@
 import { BrainCircuit, Play } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import {
+  Area,
   CartesianGrid,
   ComposedChart,
   Legend,
@@ -195,6 +196,12 @@ export function DemandPredictorPage({
     void runPrediction(itemId, storeId, targetDate);
   };
 
+  // Likely-range band: Recharts stacks a transparent "base" area (the lower bound) under a visible "span" area.
+  const rangeFields = (lo?: number | null, hi?: number | null) =>
+    lo != null && hi != null
+      ? { range_base: lo, range_span: Math.max(hi - lo, 0) }
+      : { range_base: null, range_span: null };
+
   const chartData = historyPoints.map((pt) => {
     const isTarget = prediction && pt.date === prediction.target_date;
     return {
@@ -203,6 +210,10 @@ export function DemandPredictorPage({
       predicted_units: isTarget ? prediction.predicted_units : pt.predicted_units,
       forecast_point: isTarget ? prediction.predicted_units : null,
       baseline_point: isTarget ? prediction.baseline_units : null,
+      ...rangeFields(
+        isTarget ? prediction.lower_units : pt.lower_units,
+        isTarget ? prediction.upper_units : pt.upper_units
+      ),
     };
   });
 
@@ -213,6 +224,7 @@ export function DemandPredictorPage({
       predicted_units: prediction.predicted_units,
       forecast_point: prediction.predicted_units,
       baseline_point: prediction.baseline_units,
+      ...rangeFields(prediction.lower_units, prediction.upper_units),
     });
   }
 
@@ -362,7 +374,11 @@ export function DemandPredictorPage({
               label="Predicted Demand"
               value={formatUnits(prediction.predicted_units)}
               unit="units / day"
-              detail={`${selectedProduct?.label ?? prediction.item_id} · ${prediction.store_id}`}
+              detail={
+                prediction.lower_units != null && prediction.upper_units != null
+                  ? `Likely range: ${Math.round(prediction.lower_units)} to ${Math.round(prediction.upper_units)} units/day`
+                  : `${selectedProduct?.label ?? prediction.item_id} · ${prediction.store_id}`
+              }
             />
             <MetricCard
               label="Baseline Demand"
@@ -394,7 +410,7 @@ export function DemandPredictorPage({
           <ChartCard
             title="Historical Sales vs. Forecast Target"
             subtitle={`${selectedProduct?.label ?? prediction.item_id} (${prediction.item_id}) at ${prediction.store_id} — Units / day`}
-            footer={`How flags work: ${prediction.threshold_rule}`}
+            footer={`The shaded band is the likely range: about 8 in 10 real days land inside it. Single days are naturally noisy. How flags work: ${prediction.threshold_rule}`}
           >
             {chartData.length === 0 ? (
               <EmptyState
@@ -443,6 +459,29 @@ export function DemandPredictorPage({
                         fill: '#64748b',
                         fontSize: 11,
                       }}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="range_base"
+                      stackId="range"
+                      stroke="none"
+                      fill="transparent"
+                      legendType="none"
+                      tooltipType="none"
+                      isAnimationActive={false}
+                      connectNulls
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="range_span"
+                      name="Likely range (80%)"
+                      stackId="range"
+                      stroke="none"
+                      fill="#d97706"
+                      fillOpacity={0.14}
+                      tooltipType="none"
+                      isAnimationActive={false}
+                      connectNulls
                     />
                     <Line
                       type="monotone"

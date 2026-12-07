@@ -19,3 +19,9 @@ Record meaningful project changes. Keep newest entries first.
 - Initial product scope: Walmart M5 grocery/household/hobby retail demand forecasting.
 - Initial architecture: React frontend, FastAPI backend, Python ML pipeline.
 - Initial ML plan: seasonal-naive baseline, XGBoost candidate, SHAP explanations and evaluated demand-shock classification.
+
+## Forecast ranges and accuracy summary
+- `ml/intervals.py` (`python3 -m ml.intervals`): calibrates a likely range per forecast size on validation, checks coverage on test (about 80%), and writes `models/intervals.json` with accuracy at several aggregation levels.
+- API: `/predict` and `/history` return optional `lower_units` / `upper_units`; `/metadata` returns an optional `accuracy` object.
+- API: new `GET /aggregate` (daily forecast vs actual totals over all products, optionally one store and/or domain). Overview chart "Total demand: forecast vs actual" uses it, with store and product-type pickers.
+- Dashboard: shaded range band and range text on the Demand Predictor, "How accurate are the forecasts?" card on the Overview.
