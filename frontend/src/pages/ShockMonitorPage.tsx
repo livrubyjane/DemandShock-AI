@@ -1,4 +1,5 @@
 import { featureLabel } from '../utils/featureLabels';
+import { AnalysisCard } from '../components/ui/AnalysisCard';
 import {
   ArrowDownUp,
   BarChart3,
@@ -51,6 +52,9 @@ export function ShockMonitorPage({
 }: ShockMonitorPageProps) {
   const [metadata, setMetadata] = useState<MetadataResponse | null>(null);
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
+  const [totalScored, setTotalScored] = useState(0);
+  const [pickedDate, setPickedDate] = useState<string>('');
+  const [latestDate, setLatestDate] = useState<string>('');
   const [targetDate, setTargetDate] = useState<string>('2025-12-31');
 
   const [categoryFilter, setCategoryFilter] = useState<string>('ALL');
@@ -78,7 +82,8 @@ export function ShockMonitorPage({
         apiService.getHealth(),
         apiService.getMetadata(),
       ]);
-      const forecastDate = addDays(healthRes.data.latest_data_date, 1);
+      setLatestDate(healthRes.data.latest_data_date);
+      const forecastDate = pickedDate || '2025-12-24';
       setTargetDate(forecastDate);
       const alertsRes = await apiService.getAlerts({
         target_date: forecastDate,
@@ -88,6 +93,7 @@ export function ShockMonitorPage({
       });
       setMetadata(metaRes.data);
       setAlerts(alertsRes.data.items);
+      setTotalScored(alertsRes.data.total_scored ?? 0);
     } catch (err) {
       setError(
         err instanceof Error
@@ -97,7 +103,7 @@ export function ShockMonitorPage({
     } finally {
       setLoading(false);
     }
-  }, [storeFilter, categoryFilter]);
+  }, [storeFilter, categoryFilter, pickedDate]);
 
   useEffect(() => {
     void loadAlerts();
@@ -220,8 +226,30 @@ export function ShockMonitorPage({
             <span className="font-mono font-medium text-slate-700 dark:text-slate-200">
               {targetDate}
             </span>{' '}
-            ranked by deviation magnitude. Select any row to inspect prediction details.
+            {totalScored > 0 ? (
+              <>
+                &mdash; {alerts.length.toLocaleString()} of {totalScored.toLocaleString()} product-city
+                combinations ({((alerts.length / totalScored) * 100).toFixed(1)}%) look unusual.
+                The other {(totalScored - alerts.length).toLocaleString()} are expected to sell
+                close to normal, so they are not listed. Biggest gaps first.
+              </>
+            ) : (
+              <>ranked by size of the gap from normal.</>
+            )}
           </p>
+        </div>
+
+        <div className="flex items-end gap-2">
+          <label className="text-xs font-medium text-slate-600 dark:text-slate-400">
+            Date
+            <input
+              type="date"
+              value={targetDate}
+              max={latestDate ? addDays(latestDate, 1) : undefined}
+              onChange={(e) => e.target.value && setPickedDate(e.target.value)}
+              className="mt-1 block rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            />
+          </label>
         </div>
 
         <button
@@ -381,7 +409,7 @@ export function ShockMonitorPage({
 
       <ChartCard
         title="Item-Store Forecast Alerts"
-        subtitle={`Showing ${filteredRows.length} of ${alerts.length} series · Click any row for the full forecast and what drove it`}
+        subtitle={`Only unusual forecasts are listed, so every row here is a spike or a drop. Showing ${filteredRows.length} of ${alerts.length} · Click a row for the full story`}
         actions={
           <button
             type="button"
@@ -423,15 +451,15 @@ export function ShockMonitorPage({
                   <th className="py-2.5 pr-4 font-medium">Store</th>
                   <th className="py-2.5 pr-4 font-medium">Target Date</th>
                   <th className="py-2.5 pr-4 text-right font-medium">
-                    Predicted (u/d)
+                    Expected (units/day)
                   </th>
                   <th className="py-2.5 pr-4 text-right font-medium">
-                    Baseline (u/d)
+                    Usual (units/day)
                   </th>
                   <th className="py-2.5 pr-4 text-right font-medium">
                     Deviation
                   </th>
-                  <th className="py-2.5 font-medium">Classification</th>
+                  <th className="py-2.5 font-medium">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -536,7 +564,7 @@ export function ShockMonitorPage({
                   <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
                     <div>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        Forecast Classification
+                        Status
                       </p>
                       <div className="mt-1.5">
                         <ShockBadge label={detailPred.shock_label} />
@@ -560,7 +588,7 @@ export function ShockMonitorPage({
                       </p>
                     </div>
                     <div className="rounded-md border border-slate-200 p-3 dark:border-slate-800">
-                      <p className="text-slate-500 dark:text-slate-400">Baseline</p>
+                      <p className="text-slate-500 dark:text-slate-400">Usual for this product</p>
                       <p className="mt-1 font-mono text-base font-semibold tabular-nums">
                         {formatUnits(detailPred.baseline_units)} u/d
                       </p>
@@ -573,29 +601,18 @@ export function ShockMonitorPage({
                     </div>
                   </div>
 
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
-                    <p>
-                      <strong className="text-slate-700 dark:text-slate-300">
-                        How flags work:
-                      </strong>{' '}
-                      {detailPred.threshold_rule}
-                    </p>
-                    <p className="mt-1">
-                      <strong className="text-slate-700 dark:text-slate-300">
-                        Model Version:
-                      </strong>{' '}
-                      <span className="font-mono">{detailPred.model_version}</span>
-                    </p>
-                  </div>
+                  {detailPred.analysis ? (
+                    <AnalysisCard title="Why this is flagged" analysis={detailPred.analysis} compact />
+                  ) : null}
 
                   {detailExplain ? (
                     <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
                       <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                        Biggest drivers
+                        What moves this forecast
                       </h3>
                       <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        Typical day: {formatUnits(detailExplain.base_value, 2)} → Forecast:{' '}
-                        {formatUnits(detailExplain.prediction, 2)} units/day
+                        Starting from the average product ({formatUnits(detailExplain.base_value, 1)} units/day), the biggest reasons it lands at{' '}
+                        {formatUnits(detailExplain.prediction, 1)}:
                       </p>
                       <ul className="mt-3 space-y-2 text-xs">
                         {detailExplain.features.slice(0, 5).map((f) => (
@@ -618,9 +635,6 @@ export function ShockMonitorPage({
                           </li>
                         ))}
                       </ul>
-                      <p className="mt-3 text-[11px] text-slate-500 dark:text-slate-400">
-                        {detailExplain.explanation_note}
-                      </p>
                     </div>
                   ) : null}
                 </>

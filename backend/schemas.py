@@ -64,6 +64,7 @@ class PredictResponse(BaseModel):
     actual_units: Optional[float] = None
     stock_constrained: Optional[bool] = None
     simulated_data: bool = True
+    analysis: Optional[dict] = None
 
 
 class ExplainRequest(PredictRequest):
@@ -89,6 +90,7 @@ class ExplainResponse(BaseModel):
     store_id: Optional[str] = None
     target_date: Optional[str] = None
     simulated_data: bool = True
+    analysis: Optional[dict] = None
 
 
 class GlobalImportanceItem(BaseModel):

@@ -17,6 +17,8 @@ from .data import load_products, load_cities
 from .explain import ShapExplainer
 from .shock import BASELINE_FEATURES, ShockThresholds, classify, deviation
 from .intervals import apply_range
+from .narrative import build_analysis
+from .config import load_sim_config
 
 EPOCH = pd.Timestamp("2000-01-01")
 MIN_HISTORY = 28
@@ -78,6 +80,8 @@ class DemandService:
         self.min_date = f["date"].min().date()
         self.products = load_products().set_index("product_id")
         self.cities = load_cities().set_index("city_id")
+        fk = list(load_sim_config()["festival_calendar"].items())
+        self.fest_names = {i: v["name"] for i, (k, v) in enumerate(fk, start=1)}
 
     # ------------------------------------------------------------------ helpers
     def _ids(self, item_id: str, store_id: str) -> tuple[int, int]:
@@ -136,6 +140,17 @@ class DemandService:
         lo, hi = apply_range(pred, self.intervals["ratios"])
         return np.round(lo, 1), np.round(hi, 1)
 
+    def _analysis(self, X, s, pid: int, cid: int, d: Date, lo, hi, actual) -> dict:
+        r = X.iloc[0]
+        return build_analysis(
+            product=str(self.products.loc[pid, "product_name"]), city=str(self.cities.loc[cid, "city_name"]), d=d,
+            forecast=float(s.forecast), baseline=float(s.baseline), label=str(s.label), dev_pct=float(s.dev_pct),
+            lower=lo, upper=hi, actual=actual, is_backtest=bool(str(r["split"]) != "future"),
+            r={k: r[k] for k in ("discount_pct", "discount_roll_7", "sale_event_active", "fest_intensity", "fest_id",
+                                 "fest_days_to_peak", "inv_cover_days", "lag_stockout_1", "roll_mean_7",
+                                 "roll_mean_28", "roll_mean_56", "wd_mean_4w")},
+            fest_names=self.fest_names)
+
     def accuracy(self) -> dict | None:
         iv = self.intervals
         if not iv:
@@ -178,13 +193,20 @@ class DemandService:
                 "deviation_units": _f(s.forecast - s.baseline), "deviation_pct": _f(s.dev_pct, 1),
                 "shock_label": s.label, "threshold_rule": self.thr.rule_text(), "model_version": self.model_version,
                 "z_score": _f(s.z), "data_split": split, "is_backtest": split != "future", "actual_units": actual,
-                "stock_constrained": bool(s.stock_constrained), "simulated_data": True}
+                "stock_constrained": bool(s.stock_constrained), "simulated_data": True,
+                "analysis": self._analysis(X, s, pid, cid, d, None if lo is None else float(lo[0]),
+                                           None if hi is None else float(hi[0]), actual)}
 
     def explain(self, item_id: str, store_id: str, d: Date, top_k: int | None = 15) -> dict:
         pid, cid = self._ids(item_id, store_id)
         i = self._row(pid, cid, d)
         X = self.f.iloc[[i]]
         e = self.explainer.explain_row(X)
+        sc = self._score(X).iloc[0]
+        lo, hi = self._range(np.array([sc.forecast]))
+        act = None if str(X["split"].iloc[0]) == "future" else _f(X["units_sold"].iloc[0], 0)
+        analysis = self._analysis(X, sc, pid, cid, d, None if lo is None else float(lo[0]),
+                                  None if hi is None else float(hi[0]), act)
         feats = e["features"]
         if top_k and len(feats) > top_k:
             rest = feats[top_k:]
@@ -196,7 +218,8 @@ class DemandService:
             r["shap_value"] = round(r["shap_value"], 4); r["shap_log_value"] = round(r["shap_log_value"], 4)
             r["multiplier"] = round(r["multiplier"], 4)
         e.update({"features": feats, "base_value": round(e["base_value"], 4), "prediction": round(e["prediction"], 4),
-                  "item_id": str(pid), "store_id": str(cid), "target_date": str(d), "simulated_data": True})
+                  "item_id": str(pid), "store_id": str(cid), "target_date": str(d), "simulated_data": True,
+                  "analysis": analysis})
         return e
 
     def global_importance(self, top_k: int = 15) -> dict:

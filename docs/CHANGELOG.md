@@ -25,3 +25,11 @@ Record meaningful project changes. Keep newest entries first.
 - API: `/predict` and `/history` return optional `lower_units` / `upper_units`; `/metadata` returns an optional `accuracy` object.
 - API: new `GET /aggregate` (daily forecast vs actual totals over all products, optionally one store and/or domain). Overview chart "Total demand: forecast vs actual" uses it, with store and product-type pickers.
 - Dashboard: shaded range band and range text on the Demand Predictor, "How accurate are the forecasts?" card on the Overview.
+
+## UI and wording overhaul
+- Removed the live-backend banner and model-version labels from every page.
+- Every forecast now has a "Why this forecast" analysis written from that product's own numbers (`ml/narrative.py`).
+- Overview reworded as "What to expect tomorrow"; table headers renamed (Usual, Expected, Status).
+- Predictor quick-pick chips for recent dates and sale days.
+- Shock Monitor header now states how many of the 5,000 series look unusual and that the rest are normal and not listed.
+- Default date is now 24 Dec 2025 (a real sale day with actual sales to compare); Shock Monitor has a date picker.

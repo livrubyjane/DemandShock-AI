@@ -184,7 +184,7 @@ export function WhatIfSimulationPage({
   const comparisonChartData = result
     ? [
         {
-          label: 'Baseline Model Prediction',
+          label: 'Current forecast',
           units: result.baseline_prediction,
           fill: '#64748b',
         },
@@ -203,7 +203,7 @@ export function WhatIfSimulationPage({
           What-if Feature Scenario Explorer
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Inspect model sensitivity across supported input features side by side with the baseline forecast.
+          Change the discount, price or other conditions and see how the expected sales move.
         </p>
       </div>
 
@@ -374,7 +374,7 @@ export function WhatIfSimulationPage({
                           {feat.label}
                         </p>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                          Baseline observed flag: {feat.baseline_value ? 'Active (1)' : 'Inactive (0)'}
+                          Currently: {feat.baseline_value ? 'Active (1)' : 'Inactive (0)'}
                         </p>
                       </div>
                       <div className="flex items-center rounded-md border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
@@ -416,7 +416,7 @@ export function WhatIfSimulationPage({
           <div className="space-y-6 xl:col-span-7">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <MetricCard
-                label="Baseline Prediction"
+                label="Current forecast"
                 value={formatUnits(result.baseline_prediction)}
                 unit="units / day"
                 rightSlot={
@@ -444,12 +444,12 @@ export function WhatIfSimulationPage({
                 label="Scenario Delta"
                 value={formatSignedUnits(result.delta_units)}
                 unit={`(${formatPct(result.delta_pct)})`}
-                detail="Relative to baseline prediction"
+                detail="Compared with the current forecast"
               />
             </div>
 
             <ChartCard
-              title="Baseline vs. Scenario Model Output"
+              title="Current forecast vs. your scenario"
               subtitle={`${result.item_id} · ${result.store_id} · ${result.target_date} (units / day)`}
               footer={result.scenario_note}
             >

@@ -12,4 +12,3 @@ frontend/dist/
 # Secrets
 .env
 .env.local
-.DS_Store

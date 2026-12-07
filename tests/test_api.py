@@ -119,3 +119,13 @@ def test_aggregate_totals(client):
     assert client.get("/aggregate", params={"store_id": "99"}).status_code == 404
     assert client.get("/aggregate", params={"domain": "Nope"}).status_code == 422
     assert client.get("/aggregate", params={"start_date": "2025-01-01", "end_date": "2025-12-30"}).status_code == 422
+
+
+def test_analysis_text_is_specific(client):
+    a = client.post("/predict", json={"item_id": "345", "store_id": "7", "target_date": "2025-12-31"}).json()["analysis"]
+    assert "Nike Revolution 6" in a["headline"]
+    assert a["headline"] and a["points"] and a["range_note"] and a["actual_note"] is None
+    b = client.post("/predict", json={"item_id": "345", "store_id": "7", "target_date": "2025-12-20"}).json()["analysis"]
+    assert b["actual_note"] and "actually sold" in b["actual_note"]
+    e = client.post("/explain", json={"item_id": "345", "store_id": "7", "target_date": "2025-12-31"}).json()
+    assert e["analysis"]["headline"] == a["headline"]

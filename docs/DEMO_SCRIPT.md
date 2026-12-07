@@ -9,7 +9,7 @@ Before you start: backend running on port 8000, frontend on port 3000, the top b
 ## Click path
 
 **1. Overview (60 seconds)**
-- Point at the cards: 500 products, 10 cities, 5,000 product-city series, forecast for 2025-12-31.
+- Point at the cards under **What to expect tomorrow**: total expected sales, products to watch, biggest expected jump and fall. Tomorrow is 31 Dec 2025 because the data ends on 30 Dec; the quick-pick chips on the Predictor page jump to other dates.
 - Point at **How accurate are the forecasts?**
   - "One product on one day is noisy, so the error there is 26%."
   - "Add it up and it drops fast: 11% per product per week, under 5% per city and category per day, about 3% for the whole network."
@@ -25,7 +25,7 @@ Before you start: backend running on port 8000, frontend on port 3000, the top b
 - Pick a December date before the 31st to show a backtest. The blue line usually stays inside the band, and an occasional dip outside it is normal randomness.
 
 **3. Explainability (60 seconds)**
-- Click **Explain this forecast**.
+- Click **Explain this forecast**. The **Why this forecast** card gives a product-specific reading in plain sentences.
 - "Each bar is one factor and how many units it pushed the forecast up or down. The average of the last 7 days of sales matters most, then longer-term averages and yesterday's sales, and the discount also matters."
 - Hover a bar to show the score.
 

@@ -68,6 +68,7 @@ export function OverviewPage({
   const [aggStore, setAggStore] = useState('');
   const [aggDomain, setAggDomain] = useState('');
   const [agg, setAgg] = useState<AggregateResponse | null>(null);
+  const [net, setNet] = useState<AggregateResponse | null>(null);
 
   const loadOverview = useCallback(async () => {
     setLoading(true);
@@ -183,6 +184,18 @@ export function OverviewPage({
     };
   }, [dataMode, health, aggStore, aggDomain]);
 
+  useEffect(() => {
+    if (dataMode !== 'live' || !health) return;
+    let active = true;
+    apiService
+      .getAggregate({ start_date: addDays(health.latest_data_date, -2), end_date: addDays(health.latest_data_date, 1) })
+      .then((res) => active && setNet(res.data))
+      .catch(() => active && setNet(null));
+    return () => {
+      active = false;
+    };
+  }, [dataMode, health]);
+
   const domains = useMemo(
     () => Array.from(new Set((metadata?.products ?? []).map((p) => p.domain).filter(Boolean))) as string[],
     [metadata]
@@ -259,6 +272,34 @@ export function OverviewPage({
   }
 
   const topAlerts = alerts.slice(0, 8);
+  const biggestSpike = alerts.find((a) => isSpike(a.shock_label));
+  const biggestDrop = alerts.find((a) => isDrop(a.shock_label));
+  const storeLabelOf = (id: string) => metadata?.stores.find((s) => s.store_id === id)?.label ?? `store ${id}`;
+  const longDate = (d: string) =>
+    d ? new Date(`${d}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+  // Next-day total vs the last recorded day (whole network in live mode, the sample shown in demo mode).
+  const nextTotal = (() => {
+    const pts = (dataMode === 'live' && net ? net.points.map((p) => ({ date: p.date, actual: p.actual_units, predicted: p.predicted_units })) : trendSeries)
+      .filter((p) => p.predicted != null);
+    const last = pts[pts.length - 1];
+    const prev = [...pts].reverse().find((p) => p.actual != null);
+    if (!last || !prev || prev.actual == null || last.predicted == null || last.actual != null) return null;
+    return { predicted: last.predicted, lastDate: prev.date, lastActual: prev.actual, change: ((last.predicted - prev.actual) / prev.actual) * 100 };
+  })();
+
+  // Footer for the totals chart: how the forecast did over the window shown.
+  const aggFooter = (() => {
+    if (dataMode !== 'live' || !agg) return undefined;
+    const done = agg.points.filter((p) => p.actual_units != null && p.predicted_units != null && p.actual_units > 0);
+    if (!done.length) return undefined;
+    const worst = done.reduce((w, p) => {
+      const e = Math.abs((p.predicted_units as number) - (p.actual_units as number)) / (p.actual_units as number);
+      return e > w.e ? { e, p } : w;
+    }, { e: -1, p: done[0] });
+    const sign = (worst.p.predicted_units as number) >= (worst.p.actual_units as number) ? 'over' : 'under';
+    return `Over the last ${done.length} days the forecast for ${agg.scope.toLowerCase()} was off by ${agg.wape_pct ?? '–'}% on average. The biggest miss was ${formatShortDate(worst.p.date)}, ${(worst.e * 100).toFixed(1)}% ${sign}. The last point is the forecast for the next day.`;
+  })();
   const targetForecastDate = health
     ? addDays(health.latest_data_date, 1)
     : '2025-12-31';
@@ -268,14 +309,12 @@ export function OverviewPage({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-            Retail Demand Intelligence Overview
+            What to expect tomorrow
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Forecast run for{' '}
-            <span className="font-mono font-medium text-slate-700 dark:text-slate-200">
-              {targetForecastDate}
-            </span>{' '}
-            · Grain: item-store-day · Horizon: +{metadata?.supported_horizons[0] ?? 1} day
+            Forecast for {longDate(targetForecastDate)}, the day after the last recorded sales
+            ({longDate(health?.latest_data_date ?? '')}). Simulated retail data: {metadata?.products.length ?? 0} products
+            in {metadata?.stores.length ?? 0} cities.
           </p>
         </div>
         <button
@@ -290,32 +329,57 @@ export function OverviewPage({
 
       <DemoNotice mode={dataMode} onSwitchToDemo={onSwitchToDemo} />
 
-      {/* Coverage & Model Status KPI strip */}
+      {/* What matters tomorrow */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
-          label="Catalog Coverage"
-          value={`${metadata?.products.length ?? 0} / ${metadata?.stores.length ?? 0}`}
-          unit="items / stores"
-          detail={`${(metadata?.products.length ?? 0) * (metadata?.stores.length ?? 0)} item-store series tracked`}
+          label={`Expected sales on ${formatShortDate(targetForecastDate)}`}
+          value={nextTotal ? Math.round(nextTotal.predicted).toLocaleString() : '–'}
+          unit="units, all stores"
+          tone={nextTotal && nextTotal.change < 0 ? 'warning' : 'default'}
+          detail={
+            nextTotal
+              ? `${nextTotal.change >= 0 ? 'Up' : 'Down'} ${Math.abs(nextTotal.change).toFixed(0)}% from ${formatShortDate(nextTotal.lastDate)} (${Math.round(nextTotal.lastActual).toLocaleString()} sold)`
+              : 'Total across the sample shown below'
+          }
         />
-        <MetricCard
-          label="Model Status"
-          value={health?.model_loaded ? 'Loaded' : 'Unavailable'}
-          tone={health?.model_loaded ? 'positive' : 'danger'}
-          detail={`Version: ${health?.model_version ?? 'unknown'}`}
-        />
-        <MetricCard
-          label="Latest Historical Date"
-          value={health?.latest_data_date ?? '—'}
-          detail="Last observed day (simulated data)"
-        />
-        <MetricCard
-          label="Forecast Shock Breakdown"
-          value={`${shockSummary.spikes} / ${shockSummary.drops}`}
-          unit="spikes / drops"
-          tone={shockSummary.spikes + shockSummary.drops > 0 ? 'warning' : 'default'}
-          detail={`${shockSummary.normal} normal of ${shockSummary.total} forecast series`}
-        />
+        <button type="button" onClick={() => onNavigate('monitor')} className="text-left">
+          <MetricCard
+            label="Products to watch"
+            value={(shockSummary.spikes + shockSummary.drops).toLocaleString()}
+            unit={`of ${shockSummary.total.toLocaleString()} product-city pairs`}
+            tone={shockSummary.spikes + shockSummary.drops > 0 ? 'warning' : 'default'}
+            detail={`${shockSummary.spikes} expected to sell unusually high, ${shockSummary.drops} unusually low. Click to see them.`}
+          />
+        </button>
+        {[
+          { key: 'jump', label: 'Biggest expected jump', item: biggestSpike },
+          { key: 'fall', label: 'Biggest expected fall', item: biggestDrop },
+        ].map(({ key, label, item }) => (
+          <button
+            key={key}
+            type="button"
+            disabled={!item}
+            onClick={() =>
+              item &&
+              onInspectPrediction(
+                { item_id: item.item_id, store_id: item.store_id, target_date: item.target_date },
+                'predictor'
+              )
+            }
+            className="text-left"
+          >
+            <MetricCard
+              label={label}
+              value={item ? formatPct(item.deviation_pct) : '–'}
+              tone={item ? (key === 'jump' ? 'danger' : 'warning') : 'default'}
+              detail={
+                item
+                  ? `${productMap.get(item.item_id)?.label ?? 'Product ' + item.item_id} in ${storeLabelOf(item.store_id)}: ${formatUnits(item.predicted_units, 0)} vs ${formatUnits(item.baseline_units, 0)} normal. Click for why.`
+                  : 'None expected'
+              }
+            />
+          </button>
+        ))}
       </div>
 
       {/* Charts Row */}
@@ -330,7 +394,7 @@ export function OverviewPage({
                 ? `${agg.scope} · ${agg.series_count.toLocaleString()} series added up · average daily error ${agg.wape_pct ?? '–'}% (units / day)`
                 : `Summed daily units across a sample of items in ${metadata?.stores[0]?.label ?? 'the first store'} (units / day)`
             }
-            footer="Blue is what really sold, the dashed line is the model. The last point is the forecast for the next day. Adding many products together cancels out day-to-day randomness, so totals are much more accurate than single products."
+            footer={aggFooter}
           >
             {dataMode === 'live' ? (
               <div className="mb-3 flex flex-wrap gap-2">
@@ -483,8 +547,8 @@ export function OverviewPage({
 
       {/* Recent Alerts Table */}
       <ChartCard
-        title="Recent Demand-Shock Alerts"
-        subtitle={`Sorted by largest absolute percentage deviation for ${targetForecastDate}`}
+        title={`Products to watch on ${formatShortDate(targetForecastDate)}`}
+        subtitle="Expected to sell far above or far below what they normally do, biggest gaps first. Click a row to see why."
         actions={
           <>
             <button
@@ -543,15 +607,15 @@ export function OverviewPage({
                   <th className="py-2.5 pr-4 font-medium">Store</th>
                   <th className="py-2.5 pr-4 font-medium">Target Date</th>
                   <th className="py-2.5 pr-4 text-right font-medium">
-                    Predicted (u/d)
+                    Expected (units/day)
                   </th>
                   <th className="py-2.5 pr-4 text-right font-medium">
-                    Baseline (u/d)
+                    Usual (units/day)
                   </th>
                   <th className="py-2.5 pr-4 text-right font-medium">
                     Deviation
                   </th>
-                  <th className="py-2.5 font-medium">Classification</th>
+                  <th className="py-2.5 font-medium">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

@@ -25,6 +25,13 @@ export interface StoreMetadata {
   city_name?: string;
 }
 
+export interface ForecastAnalysis {
+  headline: string;
+  points: string[];
+  range_note?: string | null;
+  actual_note?: string | null;
+}
+
 export interface AccuracySummary {
   period: string;
   range_coverage_pct: number;
@@ -65,6 +72,7 @@ export interface PredictResponse {
   predicted_units: number;
   lower_units?: number | null;
   upper_units?: number | null;
+  analysis?: ForecastAnalysis | null;
   baseline_units: number;
   deviation_units: number;
   deviation_pct: number;
@@ -102,6 +110,7 @@ export interface ExplainResponse {
   prediction: number;
   features: ShapFeatureContribution[];
   explanation_note: string;
+  analysis?: ForecastAnalysis | null;
   base_value_log?: number | null;
   output_scale?: string | null;
   simulated_data?: boolean;

@@ -12,7 +12,6 @@ import { OverviewPage } from './pages/OverviewPage';
 import { ShockMonitorPage } from './pages/ShockMonitorPage';
 import { WhatIfSimulationPage } from './pages/WhatIfSimulationPage';
 import { apiService } from './services/api';
-import { DEMO_DEFAULT_TARGET_DATE } from './services/mockData';
 import type { ApiDataMode } from './types/api';
 import type { PageId, SelectedPredictionContext } from './types/navigation';
 
@@ -25,7 +24,7 @@ export default function App() {
     useState<SelectedPredictionContext>({
       item_id: '1',
       store_id: '1',
-      target_date: DEMO_DEFAULT_TARGET_DATE,
+      target_date: '2025-12-24',
     });
 
   useEffect(() => {

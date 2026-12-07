@@ -1,5 +1,6 @@
 import { featureLabel, directionText } from '../utils/featureLabels';
 import { ScoreTooltip } from '../components/ui/ScoreTooltip';
+import { AnalysisCard } from '../components/ui/AnalysisCard';
 import { ArrowRight, RefreshCw } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -143,6 +144,24 @@ export function ExplainabilityPage({
     return { positives, negatives };
   }, [explain]);
 
+  const productLabel = metadata?.products.find((p) => p.item_id === itemId)?.label;
+  const storeLabel = metadata?.stores.find((s) => s.store_id === storeId)?.label;
+
+  const waterfallFooter = (() => {
+    const up = summaryInsights.positives[0];
+    const down = summaryInsights.negatives[0];
+    const parts: string[] = [];
+    if (up) parts.push(`${featureLabel(up.feature)} adds the most (${formatSignedUnits(up.shap_value, 1)})`);
+    if (down) parts.push(`${featureLabel(down.feature)} takes away the most (${formatSignedUnits(down.shap_value, 1)})`);
+    return parts.length ? `${parts.join(', and ')}.` : undefined;
+  })();
+
+  const globalFooter = (() => {
+    const g = globalImportance;
+    if (g.length < 3) return undefined;
+    return `${featureLabel(g[0].feature)} matters most, moving a forecast by about ${g[0].mean_abs_shap.toFixed(1)} units a day on average, ahead of ${featureLabel(g[1].feature)} (${g[1].mean_abs_shap.toFixed(1)}) and ${featureLabel(g[2].feature)} (${g[2].mean_abs_shap.toFixed(1)}).`;
+  })();
+
   if (loading && !explain) {
     return <LoadingSkeleton rows={5} />;
   }
@@ -264,36 +283,46 @@ export function ExplainabilityPage({
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <MetricCard
-              label="Typical day"
-              value={formatUnits(explain.base_value, 2)}
+              label="Average product"
+              value={formatUnits(explain.base_value, 1)}
               unit="units / day"
-              detail="The average forecast before looking at this product"
+              detail="What an average product sells on a normal day"
             />
             <MetricCard
-              label="Total change"
-              value={formatSignedUnits(explain.prediction - explain.base_value, 2)}
+              label="Adjustment for this product"
+              value={formatSignedUnits(explain.prediction - explain.base_value, 1)}
               unit="units / day"
               tone={
                 explain.prediction - explain.base_value >= 0
                   ? 'positive'
                   : 'danger'
               }
-              detail="How far today's factors move the forecast from a typical day"
+              detail={
+                summaryInsights.positives[0] && summaryInsights.negatives[0]
+                  ? `${featureLabel(summaryInsights.positives[0].feature)} adds the most; ${featureLabel(summaryInsights.negatives[0].feature)} takes away the most`
+                  : summaryInsights.positives[0]
+                    ? `${featureLabel(summaryInsights.positives[0].feature)} adds the most`
+                    : summaryInsights.negatives[0]
+                      ? `${featureLabel(summaryInsights.negatives[0].feature)} takes away the most`
+                      : 'Close to an average product'
+              }
             />
             <MetricCard
-              label="Forecast"
-              value={formatUnits(explain.prediction, 2)}
+              label="Forecast for this product"
+              value={formatUnits(explain.prediction, 1)}
               unit="units / day"
-              detail={`${itemId} · ${storeId} · ${targetDate}`}
+              detail={`${productLabel ?? 'Product ' + itemId} in ${storeLabel ?? 'store ' + storeId}`}
             />
           </div>
+
+          {explain.analysis ? <AnalysisCard title="Why this forecast" analysis={explain.analysis} /> : null}
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
             {/* Local Waterfall-Style Contribution Chart */}
             <ChartCard
               title="How each factor changes the forecast"
-              subtitle={`Starts at a typical day (${formatUnits(explain.base_value, 2)}) and ends at the forecast (${formatUnits(explain.prediction, 2)} units/day)`}
-              footer={explain.explanation_note}
+              subtitle={`Starting from the average product (${formatUnits(explain.base_value, 1)} units/day), these are the reasons this one lands at ${formatUnits(explain.prediction, 1)}.`}
+              footer={waterfallFooter}
             >
               {waterfallRows.length === 0 ? (
                 <EmptyState
@@ -373,7 +402,7 @@ export function ExplainabilityPage({
                   ? 'Made-up example values (units / day)'
                   : 'Average effect of each factor on forecasts, from a sample of 4,000 days (units / day)'
               }
-              footer="Longer bars mean the factor changes forecasts more."
+              footer={globalFooter}
             >
               {globalImportance.length === 0 ? (
                 <EmptyState
@@ -502,7 +531,7 @@ export function ExplainabilityPage({
             <div className="lg:col-span-2">
               <ChartCard
                 title="Factor breakdown"
-                subtitle="Each factor, its value, and how much it moves the forecast (units / day)"
+                subtitle={`Every factor behind the forecast for ${productLabel ?? 'this product'}, with its value and its effect in units per day`}
               >
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-xs">

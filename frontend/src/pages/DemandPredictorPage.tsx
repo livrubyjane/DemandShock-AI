@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { AnalysisCard } from '../components/ui/AnalysisCard';
 import { ChartCard } from '../components/ui/ChartCard';
 import { DemoNotice } from '../components/ui/DemoNotice';
 import { MetricCard } from '../components/ui/MetricCard';
@@ -230,6 +231,30 @@ export function DemandPredictorPage({
 
   const selectedProduct = metadata?.products.find((p) => p.item_id === itemId);
 
+  // Footer for the chart: how this product's forecast did on the days shown.
+  const scored = chartData.filter((d) => d.actual_units != null && d.predicted_units != null);
+  const actualSum = scored.reduce((a, d) => a + (d.actual_units as number), 0);
+  const errSum = scored.reduce((a, d) => a + Math.abs((d.predicted_units as number) - (d.actual_units as number)), 0);
+  const inside = scored.filter(
+    (d) =>
+      d.range_base != null && d.range_span != null &&
+      (d.actual_units as number) >= (d.range_base as number) - 0.5 &&
+      (d.actual_units as number) <= (d.range_base as number) + (d.range_span as number) + 0.5
+  ).length;
+  const chartFooter =
+    scored.length > 0 && actualSum > 0
+      ? `On the ${scored.length} past days shown, the forecast was off by ${((errSum / actualSum) * 100).toFixed(0)}% on average, and ${inside} of ${scored.length} days landed inside the shaded range.`
+      : undefined;
+
+  const quickDates = health?.latest_data_date
+    ? [
+        { label: `Next-day forecast (${formatShortDate(addDays(health.latest_data_date, 1))})`, date: addDays(health.latest_data_date, 1) },
+        { label: 'Yesterday', date: health.latest_data_date },
+        { label: 'A week back', date: addDays(health.latest_data_date, -7) },
+        { label: 'A month back', date: addDays(health.latest_data_date, -30) },
+      ]
+    : [];
+
   if (initLoading) {
     return <LoadingSkeleton rows={4} />;
   }
@@ -242,7 +267,7 @@ export function DemandPredictorPage({
             Item-Store Demand Predictor
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Forecast unit sales against the seasonal-naive baseline and classify predicted demand shocks.
+            Pick a product, a city and a date to see how many units we expect to sell and why.
           </p>
         </div>
 
@@ -351,6 +376,29 @@ export function DemandPredictorPage({
           </div>
         </div>
 
+        {quickDates.length > 0 ? (
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+            <span className="text-slate-500 dark:text-slate-400">Quick pick:</span>
+            {quickDates.map((q) => (
+              <button
+                key={q.date}
+                type="button"
+                onClick={() => {
+                  setTargetDate(q.date);
+                  void runPrediction(itemId, storeId, q.date);
+                }}
+                className={`rounded-full border px-3 py-1 font-medium transition-colors ${
+                  targetDate === q.date
+                    ? 'border-blue-600 bg-blue-50 text-blue-800 dark:border-blue-500 dark:bg-blue-950 dark:text-blue-200'
+                    : 'border-slate-300 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
+                }`}
+              >
+                {q.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         {validationError ? (
           <p className="mt-3 text-xs font-medium text-rose-600 dark:text-rose-400">
             {validationError}
@@ -371,7 +419,7 @@ export function DemandPredictorPage({
         <>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <MetricCard
-              label="Predicted Demand"
+              label="Expected sales"
               value={formatUnits(prediction.predicted_units)}
               unit="units / day"
               detail={
@@ -381,13 +429,13 @@ export function DemandPredictorPage({
               }
             />
             <MetricCard
-              label="Baseline Demand"
+              label="Normal for this product"
               value={formatUnits(prediction.baseline_units)}
               unit="units / day"
-              detail="Seasonal-naive reference"
+              detail="What it usually sells on a day like this"
             />
             <MetricCard
-              label="Deviation vs Baseline"
+              label="Compared with normal"
               value={formatPct(prediction.deviation_pct)}
               unit={`(${formatSignedUnits(prediction.deviation_units)} units)`}
               tone={
@@ -397,20 +445,34 @@ export function DemandPredictorPage({
                     ? 'warning'
                     : 'positive'
               }
-              detail={`Target date: ${prediction.target_date}`}
+              detail={
+                prediction.is_backtest && prediction.actual_units != null
+                  ? `Past day: it actually sold ${formatUnits(prediction.actual_units)}`
+                  : 'Forecast for the day after the last recorded sales'
+              }
             />
             <MetricCard
-              label="Shock Classification"
+              label="Status"
               value=""
               rightSlot={<ShockBadge label={prediction.shock_label} />}
-              detail="Flags days that are far above or below normal."
+              detail={
+                isSpike(prediction.shock_label)
+                  ? `Unusually high: ${formatPct(prediction.deviation_pct)} above normal`
+                  : isDrop(prediction.shock_label)
+                    ? `Unusually low: ${formatPct(Math.abs(prediction.deviation_pct))} below normal`
+                    : 'Within its normal range'
+              }
             />
           </div>
+
+          {prediction.analysis ? (
+            <AnalysisCard title="Why this forecast" analysis={prediction.analysis} />
+          ) : null}
 
           <ChartCard
             title="Historical Sales vs. Forecast Target"
             subtitle={`${selectedProduct?.label ?? prediction.item_id} (${prediction.item_id}) at ${prediction.store_id} — Units / day`}
-            footer={`The shaded band is the likely range: about 8 in 10 real days land inside it. Single days are naturally noisy. How flags work: ${prediction.threshold_rule}`}
+            footer={chartFooter}
           >
             {chartData.length === 0 ? (
               <EmptyState
@@ -454,7 +516,7 @@ export function DemandPredictorPage({
                       stroke="#64748b"
                       strokeDasharray="4 4"
                       label={{
-                        value: `Baseline (${formatUnits(prediction.baseline_units)})`,
+                        value: `Usual (${formatUnits(prediction.baseline_units)})`,
                         position: 'insideTopRight',
                         fill: '#64748b',
                         fontSize: 11,
