@@ -15,7 +15,7 @@ import {
 import { AccuracyPanel } from '../components/ui/AccuracyPanel';
 import { ChartCard } from '../components/ui/ChartCard';
 import { DemoNotice } from '../components/ui/DemoNotice';
-import { MetricCard } from '../components/ui/MetricCard';
+
 import { ShockBadge } from '../components/ui/ShockBadge';
 import { EmptyState, ErrorBanner, LoadingSkeleton } from '../components/ui/StateViews';
 import { apiService } from '../services/api';
@@ -304,17 +304,67 @@ export function OverviewPage({
     ? addDays(health.latest_data_date, 1)
     : '2025-12-31';
 
+  const prodName = (id: string) => productMap.get(id)?.label ?? `Product ${id}`;
+  const inspect = (it: AlertItem) => () =>
+    onInspectPrediction(
+      { item_id: it.item_id, store_id: it.store_id, target_date: it.target_date },
+      'predictor'
+    );
+  const updates: { key: string; tag: string; text: string; onClick?: () => void }[] = [];
+  if (nextTotal) {
+    updates.push({
+      key: 'total',
+      tag: 'Total',
+      text: `Sales forecast ${nextTotal.change >= 0 ? 'up' : 'down'} ${Math.abs(nextTotal.change).toFixed(0)}% on ${formatShortDate(targetForecastDate)} (${Math.round(nextTotal.predicted).toLocaleString()} units vs ${Math.round(nextTotal.lastActual).toLocaleString()} on ${formatShortDate(nextTotal.lastDate)})`,
+    });
+  }
+  const topCats = [...(alertsSummary?.category_counts ?? [])]
+    .filter((c) => c.spikes + c.drops > 0)
+    .sort((x, y) => y.spikes + y.drops - (x.spikes + x.drops))
+    .slice(0, 2);
+  topCats.forEach((c) => {
+    const parts: string[] = [];
+    if (c.spikes) parts.push(`${c.spikes} product${c.spikes > 1 ? 's' : ''} selling above normal`);
+    if (c.drops) parts.push(`${c.drops} below normal`);
+    updates.push({
+      key: `cat-${c.category}`,
+      tag: 'Category',
+      text: `${c.category.split(' / ').pop()}: ${parts.join(', ')}`,
+      onClick: () => onNavigate('monitor'),
+    });
+  });
+  if (biggestSpike) {
+    updates.push({
+      key: 'spike',
+      tag: 'Rising',
+      text: `${prodName(biggestSpike.item_id)} in ${storeLabelOf(biggestSpike.store_id)}: ${formatUnits(biggestSpike.predicted_units, 0)} units expected vs ${formatUnits(biggestSpike.baseline_units, 0)} usual`,
+      onClick: inspect(biggestSpike),
+    });
+  }
+  if (biggestDrop) {
+    updates.push({
+      key: 'drop',
+      tag: 'Falling',
+      text: `${prodName(biggestDrop.item_id)} in ${storeLabelOf(biggestDrop.store_id)}: ${formatUnits(biggestDrop.predicted_units, 0)} units expected vs ${formatUnits(biggestDrop.baseline_units, 0)} usual`,
+      onClick: inspect(biggestDrop),
+    });
+  }
+  updates.push({
+    key: 'watch',
+    tag: 'Alerts',
+    text: `${(shockSummary.spikes + shockSummary.drops).toLocaleString()} of ${shockSummary.total.toLocaleString()} products flagged as unusual, the rest look normal`,
+    onClick: () => onNavigate('monitor'),
+  });
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-            What to expect tomorrow
+            Retail Demand Intelligence Overview
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Forecast for {longDate(targetForecastDate)}, the day after the last recorded sales
-            ({longDate(health?.latest_data_date ?? '')}). Simulated retail data: {metadata?.products.length ?? 0} products
-            in {metadata?.stores.length ?? 0} cities.
+            Demand forecasts and unusual-sales alerts across all stores.
           </p>
         </div>
         <button
@@ -329,58 +379,32 @@ export function OverviewPage({
 
       <DemoNotice mode={dataMode} onSwitchToDemo={onSwitchToDemo} />
 
-      {/* What matters tomorrow */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard
-          label={`Expected sales on ${formatShortDate(targetForecastDate)}`}
-          value={nextTotal ? Math.round(nextTotal.predicted).toLocaleString() : '–'}
-          unit="units, all stores"
-          tone={nextTotal && nextTotal.change < 0 ? 'warning' : 'default'}
-          detail={
-            nextTotal
-              ? `${nextTotal.change >= 0 ? 'Up' : 'Down'} ${Math.abs(nextTotal.change).toFixed(0)}% from ${formatShortDate(nextTotal.lastDate)} (${Math.round(nextTotal.lastActual).toLocaleString()} sold)`
-              : 'Total across the sample shown below'
-          }
-        />
-        <button type="button" onClick={() => onNavigate('monitor')} className="text-left">
-          <MetricCard
-            label="Products to watch"
-            value={(shockSummary.spikes + shockSummary.drops).toLocaleString()}
-            unit={`of ${shockSummary.total.toLocaleString()} product-city pairs`}
-            tone={shockSummary.spikes + shockSummary.drops > 0 ? 'warning' : 'default'}
-            detail={`${shockSummary.spikes} expected to sell unusually high, ${shockSummary.drops} unusually low. Click to see them.`}
-          />
-        </button>
-        {[
-          { key: 'jump', label: 'Biggest expected jump', item: biggestSpike },
-          { key: 'fall', label: 'Biggest expected fall', item: biggestDrop },
-        ].map(({ key, label, item }) => (
-          <button
-            key={key}
-            type="button"
-            disabled={!item}
-            onClick={() =>
-              item &&
-              onInspectPrediction(
-                { item_id: item.item_id, store_id: item.store_id, target_date: item.target_date },
-                'predictor'
-              )
-            }
-            className="text-left"
-          >
-            <MetricCard
-              label={label}
-              value={item ? formatPct(item.deviation_pct) : '–'}
-              tone={item ? (key === 'jump' ? 'danger' : 'warning') : 'default'}
-              detail={
-                item
-                  ? `${productMap.get(item.item_id)?.label ?? 'Product ' + item.item_id} in ${storeLabelOf(item.store_id)}: ${formatUnits(item.predicted_units, 0)} vs ${formatUnits(item.baseline_units, 0)} normal. Click for why.`
-                  : 'None expected'
-              }
-            />
-          </button>
-        ))}
-      </div>
+      {/* Daily updates */}
+      <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">Daily updates</h2>
+          <span className="text-xs text-slate-500 dark:text-slate-400">
+            Forecast for {formatShortDate(targetForecastDate)}
+          </span>
+        </div>
+        <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+          {updates.map((u) => (
+            <li key={u.key}>
+              <button
+                type="button"
+                onClick={u.onClick}
+                disabled={!u.onClick}
+                className="flex w-full items-center gap-3 py-2.5 text-left text-sm enabled:hover:bg-slate-50 dark:enabled:hover:bg-slate-800/50"
+              >
+                <span className="w-20 shrink-0 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
+                  {u.tag}
+                </span>
+                <span className="text-slate-800 dark:text-slate-200">{u.text}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Charts Row */}
       {metadata?.accuracy ? <AccuracyPanel accuracy={metadata.accuracy} /> : null}

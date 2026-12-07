@@ -33,3 +33,4 @@ Record meaningful project changes. Keep newest entries first.
 - Predictor quick-pick chips for recent dates and sale days.
 - Shock Monitor header now states how many of the 5,000 series look unusual and that the rest are normal and not listed.
 - Default date is now 24 Dec 2025 (a real sale day with actual sales to compare); Shock Monitor has a date picker.
+- Overview restored to its normal title with a Daily updates list of short headlines (replaces the four cards).

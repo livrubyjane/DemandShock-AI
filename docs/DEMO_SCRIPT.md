@@ -9,7 +9,7 @@ Before you start: backend running on port 8000, frontend on port 3000, the top b
 ## Click path
 
 **1. Overview (60 seconds)**
-- Point at the cards under **What to expect tomorrow**: total expected sales, products to watch, biggest expected jump and fall. Tomorrow is 31 Dec 2025 because the data ends on 30 Dec; the quick-pick chips on the Predictor page jump to other dates.
+- Point at **Daily updates**: one-line headlines for the total forecast, categories with unusual products, and the biggest rising and falling products. Click any line to see the details.
 - Point at **How accurate are the forecasts?**
   - "One product on one day is noisy, so the error there is 26%."
   - "Add it up and it drops fast: 11% per product per week, under 5% per city and category per day, about 3% for the whole network."
