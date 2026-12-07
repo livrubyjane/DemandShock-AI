@@ -147,3 +147,6 @@ Daily totals of forecast and actual sales, summed over all products, optionally 
 Query: `store_id` (optional), `domain` (optional, e.g. `Electronics`), `start_date`, `end_date` (optional; default the last 30 days up to the latest forecastable date; at most 91 days).
 Response: `points[{date, actual_units|null, predicted_units, data_split}]`, `scope`, `series_count`, `wape_pct` (average daily error over days that have actuals), `simulated_data`, `note`.
 Errors: 404 unknown store, 422 unknown domain or invalid window. Rows before 2025-07 were used in training (in-sample).
+
+## GET /highlights
+Business snapshot for the Overview tiles: `last_date`, `forecast_date`, `last_day_units`, `previous_day_units`, `top_category`, `top_category_units`, `top_category_share_pct`, `low_stock_count` (series with under 1 day of stock cover on the forecast day), `series_count`.

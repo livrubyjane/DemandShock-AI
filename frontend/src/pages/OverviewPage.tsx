@@ -1,4 +1,4 @@
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight, ShoppingBag, TrendingDown, TrendingUp } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Area,
@@ -13,6 +13,7 @@ import {
   YAxis,
 } from 'recharts';
 import { AccuracyPanel } from '../components/ui/AccuracyPanel';
+import { MetricCard } from '../components/ui/MetricCard';
 import { ChartCard } from '../components/ui/ChartCard';
 import { DemoNotice } from '../components/ui/DemoNotice';
 
@@ -25,6 +26,7 @@ import type {
   ApiDataMode,
   AggregateResponse,
   HealthResponse,
+  Highlights,
   HistoryPoint,
   MetadataResponse,
 } from '../types/api';
@@ -55,6 +57,7 @@ export function OverviewPage({
   onInspectPrediction,
   onNavigate,
 }: OverviewPageProps) {
+  const [highlights, setHighlights] = useState<Highlights | null>(null);
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [metadata, setMetadata] = useState<MetadataResponse | null>(null);
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
@@ -185,6 +188,21 @@ export function OverviewPage({
   }, [dataMode, health, aggStore, aggDomain]);
 
   useEffect(() => {
+    if (dataMode !== 'live') {
+      setHighlights(null);
+      return;
+    }
+    let active = true;
+    apiService
+      .getHighlights()
+      .then((res) => active && setHighlights(res.data))
+      .catch(() => active && setHighlights(null));
+    return () => {
+      active = false;
+    };
+  }, [dataMode]);
+
+  useEffect(() => {
     if (dataMode !== 'live' || !health) return;
     let active = true;
     apiService
@@ -304,58 +322,6 @@ export function OverviewPage({
     ? addDays(health.latest_data_date, 1)
     : '2025-12-31';
 
-  const prodName = (id: string) => productMap.get(id)?.label ?? `Product ${id}`;
-  const inspect = (it: AlertItem) => () =>
-    onInspectPrediction(
-      { item_id: it.item_id, store_id: it.store_id, target_date: it.target_date },
-      'predictor'
-    );
-  const updates: { key: string; tag: string; text: string; onClick?: () => void }[] = [];
-  if (nextTotal) {
-    updates.push({
-      key: 'total',
-      tag: 'Total',
-      text: `Sales forecast ${nextTotal.change >= 0 ? 'up' : 'down'} ${Math.abs(nextTotal.change).toFixed(0)}% on ${formatShortDate(targetForecastDate)} (${Math.round(nextTotal.predicted).toLocaleString()} units vs ${Math.round(nextTotal.lastActual).toLocaleString()} on ${formatShortDate(nextTotal.lastDate)})`,
-    });
-  }
-  const topCats = [...(alertsSummary?.category_counts ?? [])]
-    .filter((c) => c.spikes + c.drops > 0)
-    .sort((x, y) => y.spikes + y.drops - (x.spikes + x.drops))
-    .slice(0, 2);
-  topCats.forEach((c) => {
-    const parts: string[] = [];
-    if (c.spikes) parts.push(`${c.spikes} product${c.spikes > 1 ? 's' : ''} selling above normal`);
-    if (c.drops) parts.push(`${c.drops} below normal`);
-    updates.push({
-      key: `cat-${c.category}`,
-      tag: 'Category',
-      text: `${c.category.split(' / ').pop()}: ${parts.join(', ')}`,
-      onClick: () => onNavigate('monitor'),
-    });
-  });
-  if (biggestSpike) {
-    updates.push({
-      key: 'spike',
-      tag: 'Rising',
-      text: `${prodName(biggestSpike.item_id)} in ${storeLabelOf(biggestSpike.store_id)}: ${formatUnits(biggestSpike.predicted_units, 0)} units expected vs ${formatUnits(biggestSpike.baseline_units, 0)} usual`,
-      onClick: inspect(biggestSpike),
-    });
-  }
-  if (biggestDrop) {
-    updates.push({
-      key: 'drop',
-      tag: 'Falling',
-      text: `${prodName(biggestDrop.item_id)} in ${storeLabelOf(biggestDrop.store_id)}: ${formatUnits(biggestDrop.predicted_units, 0)} units expected vs ${formatUnits(biggestDrop.baseline_units, 0)} usual`,
-      onClick: inspect(biggestDrop),
-    });
-  }
-  updates.push({
-    key: 'watch',
-    tag: 'Alerts',
-    text: `${(shockSummary.spikes + shockSummary.drops).toLocaleString()} of ${shockSummary.total.toLocaleString()} products flagged as unusual, the rest look normal`,
-    onClick: () => onNavigate('monitor'),
-  });
-
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -379,32 +345,69 @@ export function OverviewPage({
 
       <DemoNotice mode={dataMode} onSwitchToDemo={onSwitchToDemo} />
 
-      {/* Daily updates */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">Daily updates</h2>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
-            Forecast for {formatShortDate(targetForecastDate)}
-          </span>
-        </div>
-        <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
-          {updates.map((u) => (
-            <li key={u.key}>
-              <button
-                type="button"
-                onClick={u.onClick}
-                disabled={!u.onClick}
-                className="flex w-full items-center gap-3 py-2.5 text-left text-sm enabled:hover:bg-slate-50 dark:enabled:hover:bg-slate-800/50"
-              >
-                <span className="w-20 shrink-0 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
-                  {u.tag}
-                </span>
-                <span className="text-slate-800 dark:text-slate-200">{u.text}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* Business snapshot */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {(() => {
+          const h = highlights;
+          const pct = (a: number, b: number) => (b ? ((a - b) / b) * 100 : 0);
+          const lastChange = h ? pct(h.last_day_units, h.previous_day_units) : 0;
+          const arrow = (v: number) =>
+            v < 0 ? <TrendingDown className="h-4 w-4 text-red-500" /> : <TrendingUp className="h-4 w-4 text-green-600" />;
+          const sign = (v: number) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`;
+          const tiles: { key: string; label: string; value: string; sub: string; tone: string; icon: React.ReactNode; onClick?: () => void }[] = [];
+          if (h) {
+            tiles.push({
+              key: 'sales',
+              label: `Sales · ${formatShortDate(h.last_date)}`,
+              value: Math.round(h.last_day_units).toLocaleString(),
+              sub: `${sign(lastChange)} vs previous day`,
+              tone: 'text-slate-900 dark:text-slate-50',
+              icon: arrow(lastChange),
+            });
+          }
+          tiles.push({
+            key: 'forecast',
+            label: `Forecast · ${formatShortDate(targetForecastDate)}`,
+            value: nextTotal ? Math.round(nextTotal.predicted).toLocaleString() : '–',
+            sub: nextTotal ? `${sign(nextTotal.change)} vs ${formatShortDate(nextTotal.lastDate)}` : '',
+            tone: 'text-slate-900 dark:text-slate-50',
+            icon: nextTotal ? arrow(nextTotal.change) : <ShoppingBag className="h-4 w-4" />,
+          });
+          if (h?.top_category) {
+            tiles.push({
+              key: 'top',
+              label: `Top category · ${formatShortDate(h.last_date)}`,
+              value: Math.round(h.top_category_units ?? 0).toLocaleString(),
+              sub: h.top_category.split(' / ').pop() ?? h.top_category,
+              tone: 'text-slate-900 dark:text-slate-50',
+              icon: <ShoppingBag className="h-4 w-4" />,
+            });
+          }
+          if (h) {
+            tiles.push({
+              key: 'stock',
+              label: 'Low on stock',
+              value: h.low_stock_count.toLocaleString(),
+              sub: 'products under 1 day of stock',
+              tone: h.low_stock_count > 0 ? 'text-amber-600' : 'text-slate-900 dark:text-slate-50',
+              icon: <TrendingDown className="h-4 w-4 text-amber-600" />,
+            });
+          }
+          return tiles.map((t) => (
+            <div
+              key={t.key}
+              className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+            >
+              <div className="flex items-center justify-between text-xs font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                {t.label}
+                <span className="text-slate-400">{t.icon}</span>
+              </div>
+              <div className={`mt-2 text-3xl font-semibold ${t.tone}`}>{t.value}</div>
+              <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t.sub}</div>
+            </div>
+          ));
+        })()}
+      </div>
 
       {/* Charts Row */}
       {metadata?.accuracy ? <AccuracyPanel accuracy={metadata.accuracy} /> : null}
@@ -568,132 +571,6 @@ export function OverviewPage({
           </ChartCard>
         </div>
       </div>
-
-      {/* Recent Alerts Table */}
-      <ChartCard
-        title={`Products to watch on ${formatShortDate(targetForecastDate)}`}
-        subtitle="Expected to sell far above or far below what they normally do, biggest gaps first. Click a row to see why."
-        actions={
-          <>
-            <button
-              type="button"
-              onClick={() =>
-                exportRowsToCsv(
-                  `demandshock-alerts-${targetForecastDate}.csv`,
-                  [
-                    'item_id',
-                    'product_label',
-                    'store_id',
-                    'target_date',
-                    'predicted_units',
-                    'baseline_units',
-                    'deviation_pct',
-                    'shock_label',
-                  ],
-                  alerts.map((a) => [
-                    a.item_id,
-                    productMap.get(a.item_id)?.label ?? '',
-                    a.store_id,
-                    a.target_date,
-                    a.predicted_units,
-                    a.baseline_units,
-                    a.deviation_pct,
-                    a.shock_label,
-                  ])
-                )
-              }
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              Export CSV
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('monitor')}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-blue-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 dark:border-slate-700 dark:bg-slate-800 dark:text-blue-400 dark:hover:bg-slate-700"
-            >
-              View All Alerts
-            </button>
-          </>
-        }
-      >
-        {topAlerts.length === 0 ? (
-          <EmptyState
-            title="No alerts returned"
-            description="No product-store alerts were returned for the selected forecast target date."
-          />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-xs">
-              <thead>
-                <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                  <th className="py-2.5 pr-4 font-medium">Product</th>
-                  <th className="py-2.5 pr-4 font-medium">Store</th>
-                  <th className="py-2.5 pr-4 font-medium">Target Date</th>
-                  <th className="py-2.5 pr-4 text-right font-medium">
-                    Expected (units/day)
-                  </th>
-                  <th className="py-2.5 pr-4 text-right font-medium">
-                    Usual (units/day)
-                  </th>
-                  <th className="py-2.5 pr-4 text-right font-medium">
-                    Deviation
-                  </th>
-                  <th className="py-2.5 font-medium">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                {topAlerts.map((item) => {
-                  const meta = productMap.get(item.item_id);
-                  return (
-                    <tr
-                      key={`${item.item_id}__${item.store_id}`}
-                      onClick={() =>
-                        onInspectPrediction(
-                          {
-                            item_id: item.item_id,
-                            store_id: item.store_id,
-                            target_date: item.target_date,
-                          },
-                          'explainability'
-                        )
-                      }
-                      className="cursor-pointer transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"
-                    >
-                      <td className="py-2.5 pr-4">
-                        <div className="font-medium text-slate-900 dark:text-slate-100">
-                          {meta?.label ?? item.item_id}
-                        </div>
-                        <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                          {item.item_id} · {meta?.category ?? 'Retail'}
-                        </div>
-                      </td>
-                      <td className="py-2.5 pr-4 font-mono text-slate-700 dark:text-slate-300">
-                        {item.store_id}
-                      </td>
-                      <td className="py-2.5 pr-4 font-mono tabular-nums text-slate-600 dark:text-slate-400">
-                        {item.target_date}
-                      </td>
-                      <td className="py-2.5 pr-4 text-right font-mono font-medium tabular-nums text-slate-900 dark:text-slate-100">
-                        {formatUnits(item.predicted_units)}
-                      </td>
-                      <td className="py-2.5 pr-4 text-right font-mono tabular-nums text-slate-600 dark:text-slate-400">
-                        {formatUnits(item.baseline_units)}
-                      </td>
-                      <td className="py-2.5 pr-4 text-right font-mono font-medium tabular-nums text-slate-900 dark:text-slate-100">
-                        {formatPct(item.deviation_pct)}
-                      </td>
-                      <td className="py-2.5">
-                        <ShockBadge label={item.shock_label} compact />
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </ChartCard>
     </div>
   );
 }

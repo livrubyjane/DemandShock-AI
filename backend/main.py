@@ -72,6 +72,11 @@ def history(request: Request, item_id: str, store_id: str, start_date: date, end
     return svc(request).history(item_id, store_id, start_date, end_date)
 
 
+@app.get("/highlights")
+def highlights(request: Request):
+    return svc(request).highlights()
+
+
 @app.get("/aggregate", response_model=S.AggregateResponse)
 def aggregate(request: Request, store_id: Optional[str] = None, domain: Optional[str] = None,
               start_date: Optional[date] = None, end_date: Optional[date] = None):

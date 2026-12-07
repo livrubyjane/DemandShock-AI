@@ -34,3 +34,7 @@ Record meaningful project changes. Keep newest entries first.
 - Shock Monitor header now states how many of the 5,000 series look unusual and that the rest are normal and not listed.
 - Default date is now 24 Dec 2025 (a real sale day with actual sales to compare); Shock Monitor has a date picker.
 - Overview restored to its normal title with a Daily updates list of short headlines (replaces the four cards).
+- Overview is now a clean cover page with five cards that open each page; accuracy and totals sit behind a 'Show' link.
+- Overview: daily updates removed; four small summary cards at the top; everything else as before.
+- Overview top tiles are now minimal business tiles (forecasted demand, demand change, biggest surge, biggest decline); the long Products to watch table is removed (the Shock Monitor page has the full list).
+- Overview tiles now show real business numbers from a new /highlights endpoint: last-day sales, next-day forecast, top category, low-stock count.

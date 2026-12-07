@@ -333,6 +333,27 @@ class DemandService:
                 "simulated_data": True,
                 "note": "Totals add up every product in scope. Rows before 2025-07 were used for training (in-sample)."}
 
+    def highlights(self) -> dict:
+        """Business snapshot for the Overview tiles: last day's sales, best-selling category, low-stock count."""
+        last = (pd.Timestamp(self.latest_data_date) - EPOCH).days
+        prev = last - 1
+        full = self.f["has_full_history"].values
+        out = {"last_date": str(self.latest_data_date), "forecast_date": str(self.max_target)}
+        la = self.f[(self.day == last)]
+        out["last_day_units"] = _f(la["units_sold"].sum(), 0)
+        out["previous_day_units"] = _f(self.f[self.day == prev]["units_sold"].sum(), 0)
+        cat = (self.products["domain"] + " / " + self.products["category"])
+        by = la.groupby(la["product_id"].map(cat))["units_sold"].sum().sort_values(ascending=False)
+        if len(by):
+            out["top_category"] = str(by.index[0])
+            out["top_category_units"] = _f(by.iloc[0], 0)
+            out["top_category_share_pct"] = round(float(by.iloc[0] / by.sum() * 100), 1)
+        fut = self.f[(self.day == last + 1) & full]
+        cover = fut["inv_cover_days"].astype(float)
+        out["low_stock_count"] = int((cover < 1).sum())
+        out["series_count"] = int(len(fut))
+        return out
+
     # --------------------------------------------------------------------- what-if
     def what_if(self, item_id: str, store_id: str, d: Date, overrides: dict) -> dict:
         pid, cid = self._ids(item_id, store_id)

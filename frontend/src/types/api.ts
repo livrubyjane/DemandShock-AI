@@ -263,3 +263,15 @@ export class ApiServiceError extends Error {
     this.detail = detail;
   }
 }
+
+export interface Highlights {
+  last_date: string;
+  forecast_date: string;
+  last_day_units: number;
+  previous_day_units: number;
+  top_category?: string;
+  top_category_units?: number;
+  top_category_share_pct?: number;
+  low_stock_count: number;
+  series_count: number;
+}

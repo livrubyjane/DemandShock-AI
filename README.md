@@ -9,7 +9,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-9%20endpoints-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-frontend-3178C6?logo=typescript&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-27%20passing-2E8B57)
+![Tests](https://img.shields.io/badge/tests-29%20passing-2E8B57)
 
 Forecast · Demand shocks · SHAP explanations · Backtests · What-if
 

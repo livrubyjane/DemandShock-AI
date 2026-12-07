@@ -11,6 +11,7 @@ import {
   HistoryQuery,
   AggregateQuery,
   AggregateResponse,
+  Highlights,
   HistoryResponse,
   MetadataResponse,
   PredictRequest,
@@ -230,6 +231,11 @@ class DemandShockApiService {
     const data = await this.requestJson<HistoryResponse>(
       `/history?${params.toString()}`
     );
+    return { data, isDemo: false };
+  }
+
+  async getHighlights(): Promise<ApiResult<Highlights>> {
+    const data = await this.requestJson<Highlights>('/highlights');
     return { data, isDemo: false };
   }
 

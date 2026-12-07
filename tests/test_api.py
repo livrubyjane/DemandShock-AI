@@ -109,6 +109,13 @@ def test_forecast_range_and_accuracy(client):
     assert acc["wape_pct"]["network_day"] < acc["wape_pct"]["product_city_day"]
 
 
+def test_highlights(client):
+    h = client.get("/highlights").json()
+    assert h["last_date"] == "2025-12-30" and h["forecast_date"] == "2025-12-31"
+    assert h["last_day_units"] > 0 and 0 <= h["low_stock_count"] <= h["series_count"]
+    assert h["top_category"]
+
+
 def test_aggregate_totals(client):
     r = client.get("/aggregate", params={"start_date": "2025-12-01", "end_date": "2025-12-30"})
     assert r.status_code == 200
